@@ -54,8 +54,8 @@ import '../index.css';
                 <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mx-auto mb-4 border border-gray-100">
                     <i class="ph ph-camera text-3xl text-brand-500"></i>
                 </div>
-                <p class="text-base font-semibold text-primary-navy mb-1">Tap to take photo or browse</p>
-                <p class="text-xs text-gray-500">Supports images and PDFs</p>
+                <p class="text-base font-semibold text-primary-navy mb-1">Tap to select or take photos</p>
+                <p class="text-xs text-gray-500">You can select multiple files at once (images/PDFs)</p>
             </div>
 
             <input 
@@ -123,44 +123,42 @@ import '../index.css';
             return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
         }
 
-        // Helper to compress image
+        // Helper to compress image (optimized for speed)
         const compressImage = async (file) => {
             if (!file.type.startsWith('image/')) return file;
             
             return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = (event) => {
-                    const img = new Image();
-                    img.src = event.target.result;
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-                        
-                        // Max dimension to ensure fast uploads
-                        const MAX_SIZE = 1600;
-                        if (width > height && width > MAX_SIZE) {
-                            height *= MAX_SIZE / width;
-                            width = MAX_SIZE;
-                        } else if (height > MAX_SIZE) {
-                            width *= MAX_SIZE / height;
-                            height = MAX_SIZE;
-                        }
-                        
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
-                        
-                        canvas.toBlob((blob) => {
-                            const compressedFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".jpg", {
-                                type: 'image/jpeg',
-                                lastModified: Date.now()
-                            });
-                            resolve(compressedFile);
-                        }, 'image/jpeg', 0.7); // 70% quality for good balance of size/readability
-                    };
+                const img = new Image();
+                // createObjectURL is significantly faster than FileReader.readAsDataURL
+                img.src = URL.createObjectURL(file);
+                img.onload = () => {
+                    URL.revokeObjectURL(img.src); // Free memory
+                    const canvas = document.createElement('canvas');
+                    let width = img.width;
+                    let height = img.height;
+                    
+                    // Reduced max dimension for significantly faster uploads
+                    const MAX_SIZE = 1000;
+                    if (width > height && width > MAX_SIZE) {
+                        height *= MAX_SIZE / width;
+                        width = MAX_SIZE;
+                    } else if (height > MAX_SIZE) {
+                        width *= MAX_SIZE / height;
+                        height = MAX_SIZE;
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    canvas.toBlob((blob) => {
+                        const compressedFile = new File([blob], file.name.replace(/\.[^/.]+$/, "") + ".jpg", {
+                            type: 'image/jpeg',
+                            lastModified: Date.now()
+                        });
+                        resolve(compressedFile);
+                    }, 'image/jpeg', 0.6); // 60% quality for faster uploads
                 };
             });
         };
