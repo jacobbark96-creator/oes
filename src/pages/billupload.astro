@@ -229,6 +229,18 @@ import '../index.css';
                         selectedFiles.map(file => compressImage(file))
                     );
 
+                    // Check total file size against FormSubmit's 10MB limit
+                    const totalSize = processedFiles.reduce((acc, file) => acc + file.size, 0);
+                    const MAX_TOTAL_SIZE = 9.5 * 1024 * 1024; // 9.5MB to be safe
+                    
+                    if (totalSize > MAX_TOTAL_SIZE) {
+                        alert(`The total size of your files (${formatBytes(totalSize)}) exceeds the 10MB limit. Please remove some files and try again.`);
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+                        return;
+                    }
+
                     submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> Uploading...';
 
                     // Append each file. FormSubmit expects "attachment" for files
