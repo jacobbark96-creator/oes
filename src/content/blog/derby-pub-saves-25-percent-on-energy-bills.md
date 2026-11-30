@@ -22,7 +22,7 @@ For Laura, publican of The Jolly Potters in Derby, the prospect of another signi
 
 That’s where Open Energy and its strategic partner CloseCooper Renewables stepped in.
 
-## **From £18,000 to £10,500: A Significant Saving**
+## **From £20,000 to £15,000: A Significant Saving**
 
 After reviewing The Jolly Potters’ existing gas and electricity arrangements, the team identified an opportunity to significantly reduce the pub’s annual energy expenditure.
 
@@ -30,14 +30,14 @@ Within just one week, a new energy agreement had been secured.
 
 The results speak for themselves:
 
-- **Previous annual energy costs:** £18,000
-- **New annual energy costs:** £10,500
-- **Annual saving:** £7,500
-- **Total reduction:** 41.7%
+- **Previous annual energy costs:** £20,000
+- **New annual energy costs:** £15,000
+- **Annual saving:** £5,000
+- **Total reduction:** 26.1%
 - **Time taken:** Just 7 days
 - **Cost to Laura:** £0
 
-That’s £7,500 back into the business every year, money that can instead be invested into staff, improvements, stock or simply protecting the business against rising operating costs.
+That’s £5,000 back into the business every year, money that can instead be invested into staff, improvements, stock or simply protecting the business against rising operating costs.
 
 ## **No Cost. No Complicated Process. Just Results.**
 
@@ -65,7 +65,7 @@ The Jolly Potters is a great example of what can happen when businesses take the
 
 Open Energy had this to say:
 
-"At a time where energy is at the forefront of business owners minds. In the UK margins are getting smaller. Costs are rising, taxes and ancillary rates aren't letting up and so many businesses are struggling. Not many hospitality businesses have the longstanding decades long reputation that the Jolly Potters have. Right now a 26% increase in energy costs going into January is a death sentence for some businesses. That's what makes our partnership with CloseCooper so special. We NEVER charge a business to complete an assessment or a switch. Our main objective is to ensure that business owners can do something to survive in times of uncertainty.
+"At a time where energy is at the forefront of business owners minds. In the UK margins are getting smaller. Costs are rising, taxes and ancillary rates aren't letting up and so many businesses are struggling. Not many hospitality businesses have the longstanding decades long reputation that the Jolly Potters have. Right now a 26% increase in energy costs going into January is a death sentence for some businesses. That's what makes our partnership with CloseCooper so special. We **NEVER** charge a business to complete an assessment or a switch. Our main objective is to ensure that business owners can do something to survive in times of uncertainty.
 
 Have a chat or fill in our form and the team will be able to tell you for FREE whether you can save money."
 
@@ -73,7 +73,7 @@ Have a chat or fill in our form and the team will be able to tell you for FREE w
 
 The Jolly Potters has demonstrated that reviewing your business energy arrangements doesn’t need to be complicated, expensive or time-consuming.
 
-In just seven days, Laura secured a saving of over £7,500 annually, without spending a penny on the service.
+In just seven days, Laura secured a saving of over £5,000 annually, without spending a penny on the service.
 
 With energy costs continuing to be a major concern for UK businesses, there has never been a better time to find out whether your business could be paying less.
 
@@ -82,3 +82,5 @@ With energy costs continuing to be a major concern for UK businesses, there has 
 Find out what your business could save.
 
 **Contact Open Energy today for a free, no-obligation energy review.**
+
+And, if you're in the Castle Donington area, pop by and grab a drink.
