@@ -11,6 +11,7 @@ export const QuestionnaireWizard: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const [formData, setFormData] = useState({
+    leadName: '',
     propertyType: '',
     monthlySpend: '',
     ownership: '',
@@ -39,7 +40,10 @@ export const QuestionnaireWizard: React.FC = () => {
 
   // Determine active steps based on answers
   const getSteps = () => {
-    const steps = ['type'];
+    const steps = ['lead'];
+    if (!formData.leadName) return steps;
+
+    steps.push('type');
     if (!formData.propertyType) return steps;
 
     if (formData.propertyType === 'Commercial') {
@@ -93,17 +97,20 @@ export const QuestionnaireWizard: React.FC = () => {
         }
       });
 
-      const response = await fetch('https://formsubmit.co/ajax/bills@openenergyservices.co.uk', {
+      // Use mode: 'no-cors' for instant fire-and-forget submission to avoid the long waiting time
+      fetch('https://formsubmit.co/bills@openenergyservices.co.uk', {
         method: 'POST',
         body: formPayload,
-        headers: { 'Accept': 'application/json' }
+        mode: 'no-cors'
+      }).then(() => {
+        setIsSubmitting(false);
+        nextStep(); // instantly go to success
+      }).catch((error) => {
+        console.error('Submission error:', error);
+        setIsSubmitting(false);
+        alert('There was an issue submitting the questionnaire. Please try again.');
       });
       
-      const result = await response.json();
-      if (!result.success) throw new Error('Form submission failed');
-
-      setIsSubmitting(false);
-      nextStep(); // go to success
     } catch (error) {
       console.error('Submission error:', error);
       setIsSubmitting(false);
@@ -115,7 +122,7 @@ export const QuestionnaireWizard: React.FC = () => {
   const calculatedAge = formData.birthYear ? currentYear - parseInt(formData.birthYear) : null;
 
   return (
-    <div className="w-full max-w-3xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative min-h-[400px] md:min-h-[600px] my-10">
+    <div className="w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative min-h-[350px] md:min-h-[500px] my-6">
       {/* Progress Bar */}
       {currentStepId !== 'success' && (
         <div className="absolute top-0 left-0 w-full h-1.5 md:h-2 bg-slate-100">
@@ -128,9 +135,9 @@ export const QuestionnaireWizard: React.FC = () => {
         </div>
       )}
 
-      <div className="p-5 sm:p-8 md:p-12">
+      <div className="p-4 sm:p-6 md:p-8">
         {currentStepId !== 'success' && (
-          <div className="mb-4 md:mb-8 flex justify-between items-center">
+          <div className="mb-4 md:mb-6 flex justify-between items-center">
             <p className="text-xs md:text-sm font-bold text-emerald tracking-wider uppercase">
               Step {stepIndex + 1} of {totalSteps}
             </p>
@@ -141,10 +148,36 @@ export const QuestionnaireWizard: React.FC = () => {
         )}
 
         <AnimatePresence mode="wait">
+          {/* STEP 0: LEAD NAME */}
+          {currentStepId === 'lead' && (
+            <motion.div key="lead" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Lead Name</h2>
+              <div className="relative max-w-md">
+                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <User className="w-5 h-5 text-slate-400" />
+                </div>
+                <input 
+                  type="text" 
+                  value={formData.leadName}
+                  onChange={(e) => updateForm('leadName', e.target.value)}
+                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-base md:text-lg"
+                  placeholder="e.g. John Smith or Acme Corp"
+                />
+              </div>
+              <button 
+                onClick={nextStep}
+                disabled={!formData.leadName}
+                className="mt-6 bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all disabled:opacity-50 flex items-center gap-2"
+              >
+                Continue <ArrowRight size={18} />
+              </button>
+            </motion.div>
+          )}
+
           {/* STEP 1: TYPE */}
           {currentStepId === 'type' && (
             <motion.div key="type" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Property Type</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Property Type</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   { id: 'Commercial', icon: Factory },
@@ -170,23 +203,23 @@ export const QuestionnaireWizard: React.FC = () => {
           {/* STEP 2: SPEND */}
           {currentStepId === 'spend' && (
             <motion.div key="spend" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Monthly Spend</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Monthly Spend</h2>
               <div className="relative max-w-md">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <PoundSterling className="w-6 h-6 text-slate-400" />
+                  <PoundSterling className="w-5 h-5 text-slate-400" />
                 </div>
                 <input 
                   type="number" 
                   value={formData.monthlySpend}
                   onChange={(e) => updateForm('monthlySpend', e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-lg"
+                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-base md:text-lg"
                   placeholder="e.g. 500"
                 />
               </div>
               <button 
                 onClick={nextStep}
                 disabled={!formData.monthlySpend}
-                className="mt-6 bg-emerald text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-600 transition-all disabled:opacity-50 flex items-center gap-2"
+                className="mt-6 bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all disabled:opacity-50 flex items-center gap-2"
               >
                 Continue <ArrowRight size={18} />
               </button>
@@ -196,17 +229,17 @@ export const QuestionnaireWizard: React.FC = () => {
           {/* STEP: OWNERSHIP (Commercial) */}
           {currentStepId === 'ownership' && (
             <motion.div key="ownership" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Ownership</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Ownership</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {['Owned', 'Leased'].map((opt) => (
                   <button
                     key={opt}
                     onClick={() => { updateForm('ownership', opt); nextStep(); }}
-                    className={`p-5 rounded-2xl border-2 text-center transition-all duration-200 ${
+                    className={`p-4 rounded-2xl border-2 text-center transition-all duration-200 ${
                       formData.ownership === opt ? 'border-emerald bg-emerald-light/30 text-primary-navy' : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50 text-slate-600'
                     }`}
                   >
-                    <span className="font-semibold text-lg">{opt}</span>
+                    <span className="font-semibold text-base">{opt}</span>
                   </button>
                 ))}
               </div>
@@ -216,8 +249,8 @@ export const QuestionnaireWizard: React.FC = () => {
           {/* STEP: LEASE DETAILS (Commercial) */}
           {currentStepId === 'lease' && (
             <motion.div key="lease" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Lease Details</h2>
-              <div className="space-y-6 max-w-md">
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Lease Details</h2>
+              <div className="space-y-5 max-w-md">
                 <div>
                   <label className="block text-sm font-bold text-slate-500 mb-2">How long left on lease? (Years)</label>
                   <input 
@@ -243,122 +276,122 @@ export const QuestionnaireWizard: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <button 
-                onClick={nextStep}
-                disabled={!formData.leaseLength || !formData.ownerPermission}
-                className="mt-8 bg-emerald text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-600 transition-all disabled:opacity-50"
-              >
-                Continue
-              </button>
-            </motion.div>
-          )}
+                <button 
+                  onClick={nextStep}
+                  disabled={!formData.leaseLength || !formData.ownerPermission}
+                  className="mt-6 bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all disabled:opacity-50"
+                >
+                  Continue
+                </button>
+              </motion.div>
+            )}
 
-          {/* STEP: ELECTRIC PHASE (Commercial) */}
-          {currentStepId === 'electric' && (
-            <motion.div key="electric" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Electric Phase</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {['Three Phase', 'Single Phase'].map((opt) => (
-                  <button
-                    key={opt}
-                    onClick={() => { updateForm('electricPhase', opt); nextStep(); }}
-                    className={`p-5 rounded-2xl border-2 text-center transition-all duration-200 flex items-center justify-center gap-3 ${
-                      formData.electricPhase === opt ? 'border-emerald bg-emerald-light/30 text-primary-navy' : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50 text-slate-600'
-                    }`}
-                  >
-                    <Zap className={formData.electricPhase === opt ? 'text-emerald' : 'text-slate-400'} />
-                    <span className="font-semibold text-lg">{opt}</span>
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
+            {/* STEP: ELECTRIC PHASE (Commercial) */}
+            {currentStepId === 'electric' && (
+              <motion.div key="electric" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Electric Phase</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {['Three Phase', 'Single Phase'].map((opt) => (
+                    <button
+                      key={opt}
+                      onClick={() => { updateForm('electricPhase', opt); nextStep(); }}
+                      className={`p-4 rounded-2xl border-2 text-center transition-all duration-200 flex items-center justify-center gap-3 ${
+                        formData.electricPhase === opt ? 'border-emerald bg-emerald-light/30 text-primary-navy' : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50 text-slate-600'
+                      }`}
+                    >
+                      <Zap className={formData.electricPhase === opt ? 'text-emerald' : 'text-slate-400'} size={20} />
+                      <span className="font-semibold text-base">{opt}</span>
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
 
-          {/* STEP: ROOF MATERIAL (Commercial) */}
-          {currentStepId === 'roof_material' && (
-            <motion.div key="roof_material" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Roof Material</h2>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
-                {[
-                  { id: 'Tile', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=300&q=80' },
-                  { id: 'Metal', img: 'https://images.unsplash.com/photo-1558442074-3c19857bc1dc?w=300&q=80' },
-                  { id: 'Fiber Cement', img: 'https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?w=300&q=80' },
-                  { id: 'Asbestos', img: 'https://images.unsplash.com/photo-1605001088655-b40b7b134fb9?w=300&q=80' },
-                  { id: 'Felt', img: 'https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?w=300&q=80' }
-                ].map((mat) => (
-                  <button
-                    key={mat.id}
-                    onClick={() => { updateForm('roofMaterial', mat.id); nextStep(); }}
-                    className={`relative overflow-hidden rounded-2xl border-4 text-left transition-all duration-200 h-32 md:h-40 group ${
-                      formData.roofMaterial === mat.id ? 'border-emerald' : 'border-transparent hover:border-emerald/30'
-                    }`}
-                  >
-                    <img src={mat.img} alt={mat.id} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                    <div className="absolute bottom-3 left-3 text-white font-bold text-sm md:text-lg">
-                      {mat.id}
-                    </div>
-                    {formData.roofMaterial === mat.id && (
-                      <div className="absolute top-2 right-2 bg-emerald text-white rounded-full p-1">
-                        <CheckCircle2 size={16} />
+            {/* STEP: ROOF MATERIAL (Commercial) */}
+            {currentStepId === 'roof_material' && (
+              <motion.div key="roof_material" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Roof Material</h2>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
+                  {[
+                    { id: 'Tile', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Roof_tiles_in_a_house.jpg/800px-Roof_tiles_in_a_house.jpg' },
+                    { id: 'Metal', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Standing_Seam_Metal_Roof.jpg/800px-Standing_Seam_Metal_Roof.jpg' },
+                    { id: 'Fiber Cement', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Fibre_cement_roof_slates.jpg/800px-Fibre_cement_roof_slates.jpg' },
+                    { id: 'Asbestos', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Asbestos_roofing.jpg/800px-Asbestos_roofing.jpg' },
+                    { id: 'Felt', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Flat_roof_with_bitumen_felt.jpg/800px-Flat_roof_with_bitumen_felt.jpg' }
+                  ].map((mat) => (
+                    <button
+                      key={mat.id}
+                      onClick={() => { updateForm('roofMaterial', mat.id); nextStep(); }}
+                      className={`relative overflow-hidden rounded-2xl border-4 text-left transition-all duration-200 h-28 md:h-32 group ${
+                        formData.roofMaterial === mat.id ? 'border-emerald' : 'border-transparent hover:border-emerald/30'
+                      }`}
+                    >
+                      <img src={mat.img} alt={mat.id} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                      <div className="absolute bottom-3 left-3 text-white font-bold text-sm md:text-base">
+                        {mat.id}
                       </div>
-                    )}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
+                      {formData.roofMaterial === mat.id && (
+                        <div className="absolute top-2 right-2 bg-emerald text-white rounded-full p-1">
+                          <CheckCircle2 size={14} />
+                        </div>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
 
-          {/* STEP: ROOF CONDITION (Commercial) */}
-          {currentStepId === 'roof_condition' && (
-            <motion.div key="roof_condition" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Roof Condition</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* STEP: ROOF CONDITION (Commercial) */}
+            {currentStepId === 'roof_condition' && (
+              <motion.div key="roof_condition" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Roof Condition</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   { id: 'Good', icon: ShieldCheck, color: 'text-emerald' },
                   { id: 'Cracks/Leaks', icon: AlertTriangle, color: 'text-amber-500' }
                 ].map((opt) => (
-                  <button
-                    key={opt.id}
-                    onClick={() => { updateForm('roofCondition', opt.id); nextStep(); }}
-                    className={`p-5 rounded-2xl border-2 text-center transition-all duration-200 flex flex-col items-center justify-center gap-3 ${
-                      formData.roofCondition === opt.id ? 'border-emerald bg-emerald-light/30' : 'border-slate-100 hover:bg-slate-50'
-                    }`}
-                  >
-                    <opt.icon className={`w-8 h-8 ${opt.color}`} />
-                    <span className="font-semibold text-lg text-primary-navy">{opt.id}</span>
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
+                    <button
+                      key={opt.id}
+                      onClick={() => { updateForm('roofCondition', opt.id); nextStep(); }}
+                      className={`p-4 rounded-2xl border-2 text-center transition-all duration-200 flex flex-col items-center justify-center gap-3 ${
+                        formData.roofCondition === opt.id ? 'border-emerald bg-emerald-light/30' : 'border-slate-100 hover:bg-slate-50'
+                      }`}
+                    >
+                      <opt.icon className={`w-6 h-6 md:w-8 md:h-8 ${opt.color}`} />
+                      <span className="font-semibold text-base text-primary-navy">{opt.id}</span>
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
 
-          {/* STEP: PAYMENT OPTION (Commercial) */}
-          {currentStepId === 'payment' && (
-            <motion.div key="payment" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Payment Options</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {['CAPEX', 'Finance'].map((opt) => (
-                  <button
-                    key={opt}
-                    onClick={() => { updateForm('paymentOption', opt); nextStep(); }}
-                    className={`p-6 rounded-2xl border-2 text-center transition-all duration-200 flex flex-col items-center gap-3 ${
-                      formData.paymentOption === opt ? 'border-emerald bg-emerald-light/30 text-primary-navy' : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50 text-slate-600'
-                    }`}
-                  >
-                    <CreditCard className={formData.paymentOption === opt ? 'text-emerald' : 'text-slate-400'} size={32} />
-                    <span className="font-bold text-xl">{opt}</span>
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
+            {/* STEP: PAYMENT OPTION (Commercial) */}
+            {currentStepId === 'payment' && (
+              <motion.div key="payment" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Payment Options</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {['CAPEX', 'Finance'].map((opt) => (
+                    <button
+                      key={opt}
+                      onClick={() => { updateForm('paymentOption', opt); nextStep(); }}
+                      className={`p-5 rounded-2xl border-2 text-center transition-all duration-200 flex flex-col items-center gap-3 ${
+                        formData.paymentOption === opt ? 'border-emerald bg-emerald-light/30 text-primary-navy' : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50 text-slate-600'
+                      }`}
+                    >
+                      <CreditCard className={formData.paymentOption === opt ? 'text-emerald' : 'text-slate-400'} size={28} />
+                      <span className="font-bold text-lg">{opt}</span>
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
 
-          {/* STEP: BILLS (Commercial) */}
-          {currentStepId === 'bills_commercial' && (
-            <motion.div key="bills_commercial" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Bill Details</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            {/* STEP: BILLS (Commercial) */}
+            {currentStepId === 'bills_commercial' && (
+              <motion.div key="bills_commercial" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+                <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Bill Details</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
                 <div>
                   <label className="block text-sm font-bold text-slate-500 mb-2">Energy Supplier</label>
                   <input type="text" value={formData.energySupplier} onChange={(e) => updateForm('energySupplier', e.target.value)} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald/20" />
@@ -387,7 +420,7 @@ export const QuestionnaireWizard: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <button onClick={nextStep} className="bg-emerald text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2">
+              <button onClick={nextStep} className="bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2 mt-4">
                 Continue <ArrowRight size={18} />
               </button>
             </motion.div>
@@ -396,8 +429,8 @@ export const QuestionnaireWizard: React.FC = () => {
           {/* STEP: BILLS (Residential) */}
           {currentStepId === 'bills_residential' && (
             <motion.div key="bills_residential" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Energy Details</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Energy Details</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
                 <div>
                   <label className="block text-sm font-bold text-slate-500 mb-2">Energy Supplier</label>
                   <input type="text" value={formData.energySupplier} onChange={(e) => updateForm('energySupplier', e.target.value)} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald/20" />
@@ -415,7 +448,7 @@ export const QuestionnaireWizard: React.FC = () => {
                   <input type="text" value={formData.unitRateNight} onChange={(e) => updateForm('unitRateNight', e.target.value)} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald/20" />
                 </div>
               </div>
-              <button onClick={nextStep} className="bg-emerald text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2">
+              <button onClick={nextStep} className="bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2 mt-4">
                 Continue <ArrowRight size={18} />
               </button>
             </motion.div>
@@ -424,8 +457,8 @@ export const QuestionnaireWizard: React.FC = () => {
           {/* STEP: FUNDING ELIGIBILITY (Residential) */}
           {currentStepId === 'funding' && (
             <motion.div key="funding" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Funding Eligibility</h2>
-              <div className="space-y-5 max-w-lg mb-8">
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Funding Eligibility</h2>
+              <div className="space-y-4 max-w-lg mb-6">
                 
                 <div>
                   <label className="block text-sm font-bold text-slate-500 mb-2 flex justify-between">
@@ -466,7 +499,7 @@ export const QuestionnaireWizard: React.FC = () => {
                 ))}
 
               </div>
-              <button onClick={nextStep} className="bg-emerald text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2">
+              <button onClick={nextStep} className="bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2">
                 Continue <ArrowRight size={18} />
               </button>
             </motion.div>
@@ -475,27 +508,27 @@ export const QuestionnaireWizard: React.FC = () => {
           {/* STEP: DECLARATION */}
           {currentStepId === 'declaration' && (
             <motion.div key="declaration" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-6">Final Declaration</h2>
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-4">Final Declaration</h2>
               
               <div 
-                className={`p-6 rounded-2xl border-2 cursor-pointer transition-all ${formData.declaration ? 'border-emerald bg-emerald-light/20' : 'border-slate-200 hover:border-emerald/30'}`}
+                className={`p-5 rounded-2xl border-2 cursor-pointer transition-all ${formData.declaration ? 'border-emerald bg-emerald-light/20' : 'border-slate-200 hover:border-emerald/30'}`}
                 onClick={() => updateForm('declaration', !formData.declaration)}
               >
                 <div className="flex items-start gap-4">
-                  <div className={`mt-1 w-6 h-6 rounded border-2 flex items-center justify-center shrink-0 ${formData.declaration ? 'border-emerald bg-emerald' : 'border-slate-300'}`}>
+                  <div className={`mt-0.5 w-6 h-6 rounded border-2 flex items-center justify-center shrink-0 ${formData.declaration ? 'border-emerald bg-emerald' : 'border-slate-300'}`}>
                     {formData.declaration && <CheckCircle2 className="w-4 h-4 text-white" />}
                   </div>
-                  <p className="font-medium text-slate-700 leading-relaxed">
+                  <p className="font-medium text-slate-700 text-sm md:text-base leading-relaxed">
                     "I confirm that I have checked the unit on Google earth and confirmed with the client the address on CRM is correct"
                   </p>
                 </div>
               </div>
 
-              <div className="mt-8">
+              <div className="mt-6">
                 <button 
                   onClick={handleSubmit} 
                   disabled={isSubmitting || !formData.declaration}
-                  className="w-full bg-primary-navy text-white py-4 rounded-xl font-bold text-lg hover:bg-primary-dark transition-all shadow-soft flex justify-center items-center gap-2 disabled:opacity-50"
+                  className="w-full bg-primary-navy text-white py-3 md:py-4 rounded-xl font-bold text-base md:text-lg hover:bg-primary-dark transition-all shadow-soft flex justify-center items-center gap-2 disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <><Loader2 className="animate-spin" size={20} /> Submitting...</>
@@ -509,17 +542,17 @@ export const QuestionnaireWizard: React.FC = () => {
 
           {/* STEP: SUCCESS */}
           {currentStepId === 'success' && (
-            <motion.div key="success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-12">
-              <div className="w-20 h-20 bg-emerald-light rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle2 className="w-10 h-10 text-emerald" />
+            <motion.div key="success" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-8 md:py-12">
+              <div className="w-16 h-16 md:w-20 md:h-20 bg-emerald-light rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
+                <CheckCircle2 className="w-8 h-8 md:w-10 md:h-10 text-emerald" />
               </div>
-              <h2 className="text-3xl font-bold text-primary-navy mb-4">Successfully Submitted</h2>
-              <p className="text-lg text-slate-600 mb-8 max-w-md mx-auto">
+              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-4">Successfully Submitted</h2>
+              <p className="text-base md:text-lg text-slate-600 mb-8 max-w-md mx-auto">
                 The questionnaire data has been securely emailed to bills@openenergyservices.co.uk.
               </p>
               <button 
                 onClick={() => window.location.reload()}
-                className="bg-slate-100 text-slate-600 px-8 py-3 rounded-xl font-bold hover:bg-slate-200 transition-all"
+                className="bg-slate-100 text-slate-600 px-6 py-2.5 rounded-xl font-bold hover:bg-slate-200 transition-all"
               >
                 Start New Questionnaire
               </button>
