@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Building2, Home, ArrowRight, ArrowLeft, Loader2, CheckCircle2, 
   PoundSterling, FileText, Zap, ShieldCheck, Factory, Layers, Grid, 
-  AlertTriangle, CreditCard, Receipt, Calendar, User, Heart, Home as HomeIcon
+  AlertTriangle, CreditCard, Receipt, Calendar, User, Heart, Home as HomeIcon,
+  XCircle
 } from 'lucide-react';
 
 export const QuestionnaireWizard: React.FC = () => {
@@ -31,6 +32,8 @@ export const QuestionnaireWizard: React.FC = () => {
     incomeBelow35k: '',
     hasDisabilities: '',
     socialHousing: '',
+    epcBand: '',
+    receivesBenefits: '',
     declaration: false
   });
 
@@ -53,7 +56,7 @@ export const QuestionnaireWizard: React.FC = () => {
       }
       steps.push('electric', 'roof_material', 'roof_condition', 'payment', 'bills_commercial', 'declaration');
     } else if (formData.propertyType === 'Residential') {
-      steps.push('spend', 'bills_residential', 'funding', 'declaration');
+      steps.push('spend', 'bills_residential', 'funding', 'schemes', 'declaration');
     }
     return steps;
   };
@@ -72,6 +75,66 @@ export const QuestionnaireWizard: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setStepIndex(s => s - 1);
   };
+
+  // --- Funding scheme eligibility (residential only) ---
+  const EPC_QUALIFYING_BANDS = ['D', 'E', 'F', 'G'];
+
+  const epcMissing = formData.epcBand === '' || formData.epcBand === 'Not known';
+  const epcQualifies = EPC_QUALIFYING_BANDS.includes(formData.epcBand);
+  const lowIncome = formData.incomeBelow35k === 'Yes';
+  const onBenefits = formData.receivesBenefits === 'Yes';
+  const healthProxy = formData.hasDisabilities === 'Yes';
+
+  const epcReason = epcMissing
+    ? 'EPC band not recorded — these schemes require a valid EPC of D–G'
+    : epcQualifies
+      ? `EPC band ${formData.epcBand} is within the D–G range these schemes target`
+      : `EPC band ${formData.epcBand} — funding is only available for homes rated D or below`;
+
+  const schemes = [
+    {
+      id: 'eco4',
+      name: 'ECO4',
+      tagline: 'Free insulation, heating upgrades and solar PV. Scheme closes 31 December 2026.',
+      eligible: !epcMissing && epcQualifies && (onBenefits || lowIncome || healthProxy),
+      reasons: [
+        epcReason,
+        onBenefits ? 'Household receives a qualifying benefit — standard ECO4 route' : '',
+        !onBenefits && lowIncome ? 'Low income — LA Flex Route 1 (council threshold is £31,000)' : '',
+        !onBenefits && !lowIncome && healthProxy ? 'Disability or health condition — LA Flex Route 2 proxy' : '',
+        !onBenefits && !lowIncome && !healthProxy ? 'No qualifying benefit, low income or health criteria recorded' : '',
+      ].filter(Boolean),
+      caveat: formData.socialHousing === 'Yes'
+        ? 'LA Flex covers private-tenure homes — social housing is referred through the landlord.'
+        : undefined,
+    },
+    {
+      id: 'warm_homes',
+      name: 'Warm Homes: Local Grant',
+      tagline: 'Insulation and low-carbon heating for low-income households in England.',
+      eligible: !epcMissing && epcQualifies && lowIncome,
+      reasons: [
+        epcReason,
+        lowIncome
+          ? 'Household income under £35k — within the £36,000 before-tax threshold'
+          : 'Household income is not below the £36,000 threshold',
+      ],
+      caveat: undefined,
+    },
+    {
+      id: 'bus',
+      name: 'Boiler Upgrade Scheme',
+      tagline: '£7,500 towards an air or ground source heat pump — no means test.',
+      eligible: true,
+      reasons: [
+        'No income, benefits or EPC test applies',
+        '£9,000 instead of £7,500 where the home is off the gas grid and heated by oil or LPG',
+      ],
+      caveat: 'Only where fossil-fuel heating is being replaced, and the property is not a new build.',
+    },
+  ];
+
+  const eligibleSchemeNames = schemes.filter(s => s.eligible).map(s => s.name);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,6 +159,14 @@ export const QuestionnaireWizard: React.FC = () => {
           formPayload.append(formattedKey, String(value));
         }
       });
+
+      // Record which schemes the wizard determined the client is eligible for
+      if (formData.propertyType === 'Residential') {
+        formPayload.append(
+          'Eligible Schemes',
+          eligibleSchemeNames.length ? eligibleSchemeNames.join(', ') : 'None identified'
+        );
+      }
 
       // Use mode: 'no-cors' for instant fire-and-forget submission to avoid the long waiting time
       fetch('https://formsubmit.co/bills@openenergyservices.co.uk', {
@@ -480,7 +551,8 @@ export const QuestionnaireWizard: React.FC = () => {
                 {[
                   { key: 'incomeBelow35k', label: 'Is household income below £35k?' },
                   { key: 'hasDisabilities', label: 'Does the client have any disabilities?' },
-                  { key: 'socialHousing', label: 'Is the client in social housing?' }
+                  { key: 'socialHousing', label: 'Is the client in social housing?' },
+                  { key: 'receivesBenefits', label: 'Does the household receive a qualifying benefit?' }
                 ].map(q => (
                   <div key={q.key}>
                     <label className="block text-sm font-bold text-slate-500 mb-2">{q.label}</label>
@@ -498,8 +570,79 @@ export const QuestionnaireWizard: React.FC = () => {
                   </div>
                 ))}
 
+                <div>
+                  <label className="block text-sm font-bold text-slate-500 mb-2">EPC Rating</label>
+                  <select
+                    value={formData.epcBand}
+                    onChange={(e) => updateForm('epcBand', e.target.value)}
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald/20 font-medium"
+                  >
+                    <option value="">Select band</option>
+                    {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'Not known'].map(band => (
+                      <option key={band} value={band}>
+                        {band === 'Not known' ? 'Not known / no EPC' : `Band ${band}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
               </div>
               <button onClick={nextStep} className="bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2">
+                Continue <ArrowRight size={18} />
+              </button>
+            </motion.div>
+          )}
+
+          {/* STEP: FUNDING SCHEMES (Residential) */}
+          {currentStepId === 'schemes' && (
+            <motion.div key="schemes" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-1">Funding Schemes</h2>
+              <p className="text-xs md:text-sm text-slate-500 mb-5">
+                Based on the answers given for this property. Review these with the client before submitting.
+              </p>
+
+              <div className="space-y-3">
+                {schemes.map(scheme => (
+                  <div
+                    key={scheme.id}
+                    className={`rounded-2xl border-2 p-4 ${scheme.eligible ? 'border-emerald bg-emerald-light/20' : 'border-slate-200 bg-slate-50'}`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${scheme.eligible ? 'bg-emerald text-white' : 'bg-slate-300 text-white'}`}>
+                        {scheme.eligible ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-bold text-primary-navy text-base md:text-lg">{scheme.name}</h3>
+                          <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${scheme.eligible ? 'bg-emerald text-white' : 'bg-slate-200 text-slate-600'}`}>
+                            {scheme.eligible ? 'Likely eligible' : 'Not eligible'}
+                          </span>
+                        </div>
+                        <p className="text-xs md:text-sm text-slate-500 mt-1">{scheme.tagline}</p>
+                        <ul className="mt-2 space-y-1">
+                          {scheme.reasons.map((reason, i) => (
+                            <li key={i} className="flex gap-2 text-xs md:text-sm text-slate-600">
+                              <span className="text-slate-300">•</span>
+                              <span>{reason}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {scheme.caveat && (
+                          <p className="mt-2 text-xs font-medium text-amber-600">{scheme.caveat}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-3">
+                <p className="text-xs text-slate-500">
+                  Indicative only. Final eligibility is confirmed by the installer's survey and the energy supplier's decision.
+                </p>
+              </div>
+
+              <button onClick={nextStep} className="mt-5 bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2">
                 Continue <ArrowRight size={18} />
               </button>
             </motion.div>
