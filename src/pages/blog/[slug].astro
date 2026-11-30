@@ -15,7 +15,12 @@ const { entry } = Astro.props;
 const { Content } = await entry.render();
 ---
 
-<Layout title={`${entry.data.title} | Open Energy Services`} description={entry.data.description}>
+<Layout
+  title={`${entry.data.title} | Open Energy Services`}
+  description={entry.data.description}
+  image={entry.data.image}
+  type="article"
+>
   <article class="bg-bg-grey pt-32 pb-24">
     <div class="container max-w-4xl mx-auto px-4">
       <a href="/blog" class="inline-flex items-center text-emerald font-semibold mb-8 hover:text-emerald-600 transition-colors">

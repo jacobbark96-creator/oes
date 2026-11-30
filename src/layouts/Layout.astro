@@ -6,11 +6,14 @@ import '../index.css';
 interface Props {
   title: string;
   description?: string;
+  image?: string;
+  type?: string;
 }
 
-const { title, description = "Open Energy Services provides independent advice and connects you with trusted installers for state-of-the-art solar systems, battery storage, and insulation across the UK." } = Astro.props;
+const { title, description = "Open Energy Services provides independent advice and connects you with trusted installers for state-of-the-art solar systems, battery storage, and insulation across the UK.", image = "/OEMLogo.png", type = "website" } = Astro.props;
 
 const formattedTitle = title.includes('Open Energy Services') ? title : `${title} | Open Energy Services`;
+const ogImage = new URL(image, "https://openenergyservices.co.uk").href;
 ---
 
 <!DOCTYPE html>
@@ -98,18 +101,18 @@ const formattedTitle = title.includes('Open Energy Services') ? title : `${title
     </script>
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={Astro.url} />
     <meta property="og:title" content={formattedTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("/OEMLogo.png", "https://openenergyservices.co.uk").href} />
+    <meta property="og:image" content={ogImage} />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={Astro.url} />
     <meta property="twitter:title" content={formattedTitle} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL("/OEMLogo.png", "https://openenergyservices.co.uk").href} />
+    <meta property="twitter:image" content={ogImage} />
 
     <!-- Preload / Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
