@@ -32,6 +32,7 @@ export const QuestionnaireWizard: React.FC = () => {
     incomeBelow35k: '',
     hasDisabilities: '',
     socialHousing: '',
+    nation: '',
     epcBand: '',
     receivesBenefits: '',
     declaration: false
@@ -77,13 +78,23 @@ export const QuestionnaireWizard: React.FC = () => {
   };
 
   // --- Funding scheme eligibility (residential only) ---
+  const currentYear = new Date().getFullYear();
+  const calculatedAge = formData.birthYear ? currentYear - parseInt(formData.birthYear) : null;
+
   const EPC_QUALIFYING_BANDS = ['D', 'E', 'F', 'G'];
+  const NEST_EPC_BANDS = ['E', 'F', 'G'];
 
   const epcMissing = formData.epcBand === '' || formData.epcBand === 'Not known';
   const epcQualifies = EPC_QUALIFYING_BANDS.includes(formData.epcBand);
   const lowIncome = formData.incomeBelow35k === 'Yes';
   const onBenefits = formData.receivesBenefits === 'Yes';
   const healthProxy = formData.hasDisabilities === 'Yes';
+  const socialHousing = formData.socialHousing === 'Yes';
+  const elderly = calculatedAge !== null && calculatedAge >= 75;
+  const nation = formData.nation;
+
+  // Nest is tighter than ECO4: EPC E or below, or D where a health condition applies
+  const nestEpcQualifies = NEST_EPC_BANDS.includes(formData.epcBand) || (formData.epcBand === 'D' && healthProxy);
 
   const epcReason = epcMissing
     ? 'EPC band not recorded — these schemes require a valid EPC of D–G'
@@ -91,9 +102,18 @@ export const QuestionnaireWizard: React.FC = () => {
       ? `EPC band ${formData.epcBand} is within the D–G range these schemes target`
       : `EPC band ${formData.epcBand} — funding is only available for homes rated D or below`;
 
-  const schemes = [
+  const nestEpcReason = NEST_EPC_BANDS.includes(formData.epcBand)
+    ? `EPC band ${formData.epcBand} — meets the E or below requirement`
+    : formData.epcBand === 'D' && healthProxy
+      ? 'EPC band D with a health condition — qualifies under that route'
+      : epcMissing
+        ? 'EPC band not recorded — Nest needs E or below, or D with a health condition'
+        : `EPC band ${formData.epcBand} is too efficient for Nest`;
+
+  const allSchemes = [
     {
       id: 'eco4',
+      nations: ['England', 'Wales', 'Scotland'],
       name: 'ECO4',
       tagline: 'Free insulation, heating upgrades and solar PV. Scheme closes 31 December 2026.',
       eligible: !epcMissing && epcQualifies && (onBenefits || lowIncome || healthProxy),
@@ -104,12 +124,13 @@ export const QuestionnaireWizard: React.FC = () => {
         !onBenefits && !lowIncome && healthProxy ? 'Disability or health condition — LA Flex Route 2 proxy' : '',
         !onBenefits && !lowIncome && !healthProxy ? 'No qualifying benefit, low income or health criteria recorded' : '',
       ].filter(Boolean),
-      caveat: formData.socialHousing === 'Yes'
+      caveat: socialHousing
         ? 'LA Flex covers private-tenure homes — social housing is referred through the landlord.'
         : undefined,
     },
     {
       id: 'warm_homes',
+      nations: ['England'],
       name: 'Warm Homes: Local Grant',
       tagline: 'Insulation and low-carbon heating for low-income households in England.',
       eligible: !epcMissing && epcQualifies && lowIncome,
@@ -122,7 +143,53 @@ export const QuestionnaireWizard: React.FC = () => {
       caveat: undefined,
     },
     {
+      id: 'nest',
+      nations: ['Wales'],
+      name: 'Nest — Welsh Government Warm Homes',
+      tagline: 'Free whole-house improvements for lower-income households in Wales.',
+      eligible: !socialHousing && (onBenefits || lowIncome) && nestEpcQualifies,
+      reasons: [
+        socialHousing ? 'Council and housing association tenants are not eligible' : '',
+        onBenefits ? 'Household receives a means-tested benefit' : '',
+        !onBenefits && lowIncome ? 'Low-income household route' : '',
+        !onBenefits && !lowIncome ? 'Requires a means-tested benefit or a low-income household' : '',
+        nestEpcReason,
+      ].filter(Boolean),
+      caveat: 'The home must be owned or privately rented.',
+    },
+    {
+      id: 'hes',
+      nations: ['Scotland'],
+      name: 'Home Energy Scotland Grant and Loan',
+      tagline: 'Up to £7,500 for clean heating and up to £7,500 for insulation. No means test.',
+      eligible: true,
+      reasons: [
+        'Open to homeowners and private tenants in Scotland — no income test',
+        'Up to £7,500 grant for a heat pump, plus an optional interest-free loan of up to £7,500',
+        'Up to £7,500 for insulation, covering 75% of the cost',
+        '£1,500 extra in rural and island areas',
+      ],
+      caveat: 'EPC-recommended basic insulation usually has to be installed first.',
+    },
+    {
+      id: 'warmer_homes_scotland',
+      nations: ['Scotland'],
+      name: 'Warmer Homes Scotland',
+      tagline: 'Fully funded heating and insulation for households in fuel poverty.',
+      eligible: !socialHousing && (onBenefits || elderly) && epcQualifies,
+      reasons: [
+        socialHousing ? 'Social housing tenants are not eligible' : '',
+        onBenefits ? 'Household receives a qualifying benefit' : '',
+        !onBenefits && elderly ? 'Client is 75 or over' : '',
+        !onBenefits && !elderly ? 'Requires a qualifying benefit, or someone 75+ with no working central heating' : '',
+        epcMissing ? 'EPC band not recorded — the home must have a poor energy rating' : '',
+        !epcMissing && !epcQualifies ? `EPC band ${formData.epcBand} is too efficient for this scheme` : '',
+      ].filter(Boolean),
+      caveat: 'Home must be the main residence, council tax band A–G, and 230m² or smaller.',
+    },
+    {
       id: 'bus',
+      nations: ['England', 'Wales'],
       name: 'Boiler Upgrade Scheme',
       tagline: '£7,500 towards an air or ground source heat pump — no means test.',
       eligible: true,
@@ -133,6 +200,8 @@ export const QuestionnaireWizard: React.FC = () => {
       caveat: 'Only where fossil-fuel heating is being replaced, and the property is not a new build.',
     },
   ];
+
+  const schemes = allSchemes.filter(s => s.nations.includes(nation));
 
   const eligibleSchemeNames = schemes.filter(s => s.eligible).map(s => s.name);
 
@@ -188,9 +257,6 @@ export const QuestionnaireWizard: React.FC = () => {
       alert('There was an issue submitting the questionnaire. Please try again.');
     }
   };
-
-  const currentYear = new Date().getFullYear();
-  const calculatedAge = formData.birthYear ? currentYear - parseInt(formData.birthYear) : null;
 
   return (
     <div className="w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative min-h-[350px] md:min-h-[500px] my-6">
@@ -532,6 +598,21 @@ export const QuestionnaireWizard: React.FC = () => {
               <div className="space-y-4 max-w-lg mb-6">
                 
                 <div>
+                  <label className="block text-sm font-bold text-slate-500 mb-2">Property Nation</label>
+                  <div className="grid grid-cols-3 gap-3">
+                    {['England', 'Wales', 'Scotland'].map(opt => (
+                      <button
+                        key={opt}
+                        onClick={() => updateForm('nation', opt)}
+                        className={`py-2.5 rounded-xl border-2 font-semibold text-sm ${formData.nation === opt ? 'border-emerald bg-emerald-light/30 text-primary-navy' : 'border-slate-200 text-slate-500'}`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
                   <label className="block text-sm font-bold text-slate-500 mb-2 flex justify-between">
                     <span>Client Birth Year</span>
                     {calculatedAge && <span className="text-emerald font-bold bg-emerald-light/50 px-2 py-0.5 rounded">Age: {calculatedAge}</span>}
@@ -587,7 +668,11 @@ export const QuestionnaireWizard: React.FC = () => {
                 </div>
 
               </div>
-              <button onClick={nextStep} className="bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2">
+              <button
+                onClick={nextStep}
+                disabled={!formData.nation}
+                className="bg-emerald text-white px-6 py-2.5 rounded-xl font-bold hover:bg-emerald-600 transition-all flex items-center gap-2 disabled:opacity-50"
+              >
                 Continue <ArrowRight size={18} />
               </button>
             </motion.div>
