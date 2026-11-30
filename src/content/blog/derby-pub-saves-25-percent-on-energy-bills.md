@@ -9,7 +9,7 @@ description: >-
   26% increase aswell as slashing thier bills by over 30%.
 pubDate: 2026-11-30
 author: The Open Energy Team
-image: /jolly potters saves 25% on energy bills without spending a penny/image.png
+image: /derby-pub-saves-25-percent-on-energy-bills/image.png
 tags: []
 ---
 # **Derby Pub Saves Over 25% on Energy Bills in Just One Week Thanks to Open Energy**
