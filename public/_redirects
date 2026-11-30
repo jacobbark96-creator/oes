@@ -1,2 +1,3 @@
-/admin/* /keystatic
-/keystatic/* /keystatic
+/admin /keystatic/ 301
+/admin/* /keystatic/:splat 301
+/keystatic/* /keystatic/index.html 200
