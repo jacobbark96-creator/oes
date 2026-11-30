@@ -10,7 +10,9 @@ export default defineConfig({
   integrations: [
     react(), 
     tailwind(),
-    sitemap()
+    sitemap({
+      filter: (page) => !page.includes('/questionnaire') && !page.includes('/admin') && !page.includes('/keystatic')
+    })
   ],
   output: 'static',
   build: {

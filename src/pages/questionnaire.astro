@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { QuestionnaireWizard } from '../components/wizard/QuestionnaireWizard';
+---
+
+<Layout 
+  title="Internal Rep Questionnaire | Open Energy Services"
+  description="Internal tool for OES reps to submit client questionnaires."
+>
+  <main className="min-h-screen bg-slate-50 pt-24 pb-12 px-4">
+    <div className="max-w-4xl mx-auto">
+      <div className="text-center mb-8">
+        <h1 className="text-3xl md:text-4xl font-bold text-primary-navy mb-4">Client Assessment Questionnaire</h1>
+        <p className="text-slate-600 font-medium">Please complete all relevant fields with the client.</p>
+      </div>
+      
+      <QuestionnaireWizard client:load />
+    </div>
+  </main>
+</Layout>
