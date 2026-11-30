@@ -85,12 +85,24 @@ import '../index.css';
     </main>
 
     <script>
+        import { createClient } from '@supabase/supabase-js';
+
         const fileInput = document.getElementById('fileInput');
         const fileList = document.getElementById('fileList');
         const submitContainer = document.getElementById('submitContainer');
         const submitBtn = document.getElementById('submitBtn');
         const dropZone = document.getElementById('dropZone');
         
+        // Initialize Supabase client
+        // NOTE: These variables need to be set in your Cloudflare Pages environment variables
+        const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL || '';
+        const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+        
+        // Only initialize if keys are present to prevent immediate crashes
+        const supabase = (supabaseUrl && supabaseAnonKey) 
+            ? createClient(supabaseUrl, supabaseAnonKey) 
+            : null;
+
         // Store selected files
         let selectedFiles = [];
 
@@ -107,7 +119,7 @@ import '../index.css';
             });
         }
 
-        // Remove file - must be assigned to window to be accessible from inline onclick handler
+        // Remove file
         window.removeFile = function(index) {
             selectedFiles.splice(index, 1);
             updateFileDisplay();
@@ -129,7 +141,6 @@ import '../index.css';
             
             return new Promise((resolve) => {
                 const img = new Image();
-                // createObjectURL is significantly faster than FileReader.readAsDataURL
                 img.src = URL.createObjectURL(file);
                 img.onload = () => {
                     URL.revokeObjectURL(img.src); // Free memory
@@ -137,8 +148,7 @@ import '../index.css';
                     let width = img.width;
                     let height = img.height;
                     
-                    // Reduced max dimension for significantly faster uploads
-                    const MAX_SIZE = 1000;
+                    const MAX_SIZE = 1500; // Increased slightly for better readability
                     if (width > height && width > MAX_SIZE) {
                         height *= MAX_SIZE / width;
                         width = MAX_SIZE;
@@ -158,7 +168,7 @@ import '../index.css';
                             lastModified: Date.now()
                         });
                         resolve(compressedFile);
-                    }, 'image/jpeg', 0.6); // 60% quality for faster uploads
+                    }, 'image/jpeg', 0.7);
                 };
             });
         };
@@ -208,58 +218,83 @@ import '../index.css';
             submitBtn.addEventListener('click', async () => {
                 if (selectedFiles.length === 0) return;
                 
+                if (!supabase) {
+                    alert('Supabase is not configured. Please add PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY to your environment variables.');
+                    return;
+                }
+
                 const originalText = submitBtn.innerHTML;
-                submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> Processing...';
+                submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> Processing files...';
                 submitBtn.disabled = true;
                 submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
 
                 try {
-                    const formData = new FormData();
                     const userNameInput = document.getElementById('userName');
                     const userName = (userNameInput && userNameInput.value.trim()) || 'Unknown User';
                     
-                    // FormSubmit required fields
-                    formData.append('_subject', `New Energy Bill Upload from ${userName}`);
-                    formData.append('_captcha', 'false'); // Disable captcha to prevent silent failure
-                    formData.append('_template', 'table'); // Format the email cleanly
-                    formData.append('Name', userName);
-                    
-                    // Compress images before upload to speed up submission
+                    // Compress images before upload
                     const processedFiles = await Promise.all(
                         selectedFiles.map(file => compressImage(file))
                     );
 
-                    // Check total file size against FormSubmit's 10MB limit
-                    const totalSize = processedFiles.reduce((acc, file) => acc + file.size, 0);
-                    const MAX_TOTAL_SIZE = 9.5 * 1024 * 1024; // 9.5MB to be safe
-                    
-                    if (totalSize > MAX_TOTAL_SIZE) {
-                        alert(`The total size of your files (${formatBytes(totalSize)}) exceeds the 10MB limit. Please remove some files and try again.`);
-                        submitBtn.innerHTML = originalText;
-                        submitBtn.disabled = false;
-                        submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
-                        return;
+                    submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> Uploading to secure storage...';
+
+                    // Upload files to Supabase 'bills' bucket
+                    const uploadedUrls = [];
+                    for (const file of processedFiles) {
+                        const fileExt = file.name.split('.').pop();
+                        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 15)}.${fileExt}`;
+                        const filePath = `${userName.replace(/[^a-zA-Z0-9]/g, '_')}/${fileName}`;
+
+                        const { data, error } = await supabase.storage
+                            .from('bills')
+                            .upload(filePath, file, {
+                                cacheControl: '3600',
+                                upsert: false
+                            });
+
+                        if (error) {
+                            console.error('Supabase upload error:', error);
+                            throw new Error(`Failed to upload ${file.name}`);
+                        }
+
+                        // Get public URL
+                        const { data: publicUrlData } = supabase.storage
+                            .from('bills')
+                            .getPublicUrl(filePath);
+
+                        uploadedUrls.push({
+                            name: file.name,
+                            url: publicUrlData.publicUrl
+                        });
                     }
 
-                    submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> Uploading...';
+                    submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i> Sending notification...';
 
-                    // Append each file. FormSubmit expects "attachment" for files
-                    processedFiles.forEach((file, index) => {
-                        formData.append(`attachment_${index + 1}`, file);
-                    });
+                    // Prepare email content with links
+                    const formData = new FormData();
+                    formData.append('_subject', `New Energy Bill Upload from ${userName}`);
+                    formData.append('_captcha', 'false');
+                    formData.append('_template', 'table');
+                    formData.append('Name', userName);
+                    formData.append('Total Files', uploadedUrls.length.toString());
                     
-                    // Send to standard endpoint (not /ajax/) using no-cors.
-                    // FormSubmit /ajax/ endpoint strips files, but standard endpoint parses multipart/form-data perfectly.
+                    // Add links to the form data
+                    let linksText = '';
+                    uploadedUrls.forEach((file, index) => {
+                        formData.append(`File ${index + 1}`, file.url);
+                        linksText += `${file.name}: ${file.url}\n`;
+                    });
+
+                    // Send email via FormSubmit with links instead of attachments
                     await fetch('https://formsubmit.co/Jake@openlead.co.uk', {
                         method: 'POST',
                         body: formData,
                         mode: 'no-cors'
                     });
                     
-                    // With no-cors, the response is opaque. If fetch didn't throw, we assume it successfully reached FormSubmit.
-                    
                     // Success state
-                    submitBtn.innerHTML = '<i class="ph ph-check-circle text-xl"></i> Sent Successfully!';
+                    submitBtn.innerHTML = '<i class="ph ph-check-circle text-xl"></i> Uploaded Successfully!';
                     submitBtn.classList.replace('bg-brand-500', 'bg-green-500');
                     submitBtn.classList.replace('hover:bg-brand-600', 'hover:bg-green-600');
                     submitBtn.classList.replace('shadow-brand-500/30', 'shadow-green-500/30');
@@ -279,7 +314,7 @@ import '../index.css';
 
                 } catch (error) {
                     console.error('Upload failed:', error);
-                    alert('Upload failed. Please check your connection and try again.');
+                    alert('Upload failed. ' + error.message);
                     submitBtn.innerHTML = originalText;
                     submitBtn.disabled = false;
                     submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
