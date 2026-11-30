@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 import defaultTheme from 'tailwindcss/defaultTheme';
+import typography from '@tailwindcss/typography';
 
 export default {
   darkMode: "class",
@@ -81,5 +82,5 @@ export default {
       }
     },
   },
-  plugins: [],
+  plugins: [typography],
 };

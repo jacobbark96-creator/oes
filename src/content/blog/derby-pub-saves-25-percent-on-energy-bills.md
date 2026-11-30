@@ -12,8 +12,6 @@ author: The Open Energy Team
 image: /derby-pub-saves-25-percent-on-energy-bills/image.png
 tags: []
 ---
-# **Derby Pub Saves Over 25% on Energy Bills in Just One Week Thanks to Open Energy**
-
 **The Jolly Potters, a popular pub in Castle Donington, has secured energy savings of over 25% in just seven days, helping its owner Laura avoid the financial pressure of rising business energy costs.**
 
 With energy prices continuing to put pressure on hospitality businesses across the UK, finding a better deal has never been more important.
