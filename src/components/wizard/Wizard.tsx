@@ -69,9 +69,9 @@ export const Wizard: React.FC = () => {
         if ((window as any).fbq) {
           (window as any).fbq('track', 'Lead');
         }
-        if ((window as any).gtag) {
-          (window as any).gtag('event', 'generate_lead');
-        }
+        // Pushed to dataLayer so Google Tag Manager can trigger GA4 and Google Ads
+        const dl = ((window as any).dataLayer = (window as any).dataLayer || []);
+        dl.push({ event: 'generate_lead' });
       }
 
       setIsSubmitting(false);
