@@ -130,15 +130,17 @@ const ogImage = new URL(image, "https://openenergyservices.co.uk").href;
     </noscript>
     <!-- End Facebook Pixel Code -->
     
-    <!-- Google Analytics (GA4) -->
+    <!-- Google tag (GA4 + Google Ads) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9MLCZW2G3" is:inline></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+
       gtag('config', 'G-W9MLCZW2G3');
+      gtag('config', 'AW-18608712626');
     </script>
-    <!-- End Google Analytics -->
+    <!-- End Google tag -->
   </head>
   <body class="bg-bg-grey text-text overflow-x-hidden font-sans selection:bg-emerald/20 selection:text-emerald">
     <Navbar client:load />
