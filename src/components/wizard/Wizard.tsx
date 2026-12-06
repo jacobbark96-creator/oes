@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Building2, Building, Home as BungalowIcon, Flame, Zap, Droplet, Settings, CheckCircle2, ArrowRight, ArrowLeft, Loader2, User, Mail, Phone, MapPin } from 'lucide-react';
+import { sendLeadToSheet } from '../../lib/leadSheet';
 
 export const Wizard: React.FC = () => {
   const [step, setStep] = useState(1);
@@ -63,6 +64,16 @@ export const Wizard: React.FC = () => {
       if (!result.success) {
         throw new Error('Form submission failed');
       }
+
+      // Mirror the lead into the shared Google Sheet so it reaches the CRM the
+      // same way the Facebook leads do.
+      sendLeadToSheet({
+        name: `${formData.firstName} ${formData.lastName}`.trim(),
+        phone: formData.phone,
+        email: formData.email,
+        postcode: formData.postcode,
+        source: 'Website - Eligibility',
+      });
 
       // Track conversions
       if (typeof window !== 'undefined') {

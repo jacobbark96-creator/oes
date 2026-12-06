@@ -57,7 +57,7 @@ import { CTASection } from '../components/sections/CTASection';
         <div class="bg-white p-8 md:p-12 rounded-[2rem] shadow-glass border border-slate-100">
           <h2 class="text-2xl font-bold text-primary-navy mb-2">Request a Callback</h2>
           <p class="text-sm text-slate-500 mb-6">No pressure. No obligation. Just straightforward advice.</p>
-          <form class="space-y-4" action="https://formsubmit.co/jake@openenergyservices.co.uk" method="POST" onsubmit="if(window.fbq) window.fbq('track', 'Lead'); window.dataLayer = window.dataLayer || []; window.dataLayer.push({event: 'generate_lead'});">
+          <form id="callback-form" class="space-y-4" action="https://formsubmit.co/jake@openenergyservices.co.uk" method="POST" onsubmit="if(window.fbq) window.fbq('track', 'Lead'); window.dataLayer = window.dataLayer || []; window.dataLayer.push({event: 'generate_lead'});">
             <input type="hidden" name="_subject" value="New Callback Request from OES Contact Page" />
             <input type="hidden" name="_template" value="table" />
             <input type="hidden" name="_next" value="https://openenergyservices.co.uk/" />
@@ -98,3 +98,21 @@ import { CTASection } from '../components/sections/CTASection';
   </div>
   <CTASection client:visible />
 </Layout>
+
+<script>
+  import { sendLeadToSheet } from '../lib/leadSheet';
+
+  // Mirror the callback request into the shared Google Sheet so it reaches the
+  // CRM the same way the Facebook leads do. The form still posts to FormSubmit
+  // as normal; this only adds the sheet write.
+  const form = document.getElementById('callback-form');
+  form?.addEventListener('submit', () => {
+    const data = new FormData(form as HTMLFormElement);
+    sendLeadToSheet({
+      name: String(data.get('name') ?? ''),
+      phone: String(data.get('phone') ?? ''),
+      email: String(data.get('email') ?? ''),
+      source: 'Website - Contact Form',
+    });
+  });
+</script>
