@@ -17,11 +17,14 @@ export const Hero: React.FC = () => {
         alt=""
         aria-hidden="true"
         loading="eager"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
       />
 
-      {/* Fade the photo into white on the left so the copy stays legible */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/90 to-white/10 lg:via-white/80 lg:to-white/0" />
+      {/* Mobile: strong white veil so the copy stays legible */}
+      <div className="absolute inset-0 -z-10 bg-white/85 lg:hidden" />
+
+      {/* Desktop: white on the left, fading to a clear photo around the halfway point */}
+      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-white from-30% via-white/60 via-50% to-white/0 to-65% lg:block" />
 
       <div className="container relative pb-20 pt-36 md:pb-24 md:pt-44">
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
