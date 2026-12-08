@@ -11,7 +11,7 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 8);
     };
     handleScroll();
     setPathname(window.location.pathname);
@@ -28,40 +28,43 @@ export const Navbar: React.FC = () => {
   ];
 
   const isActive = (href: string) => {
-    const path = href.split('#')[0];
-    if (path === '/') return pathname === '/';
-    return pathname === path || pathname.startsWith(`${path}/`);
+    // In-page anchors (e.g. /#homeowners) are not top-level pages, so they
+    // should never be highlighted as the current section.
+    if (href.includes('#')) return false;
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6 md:pt-5">
+    <nav
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-white transition-shadow duration-300 ${
+        scrolled
+          ? 'border-slate-200 shadow-[0_14px_38px_-30px_rgba(14,35,65,0.55)]'
+          : 'border-slate-200/70'
+      }`}
+    >
       <div className="container">
-        <div
-          className={`relative flex items-center justify-between rounded-[28px] border px-4 py-3 transition-all duration-500 md:px-6 ${
-            scrolled
-              ? 'border-slate-200/80 bg-white shadow-[0_20px_45px_-30px_rgba(14,35,65,0.4)]'
-              : 'border-slate-200/60 bg-white shadow-soft'
-          }`}
-        >
-          <motion.a 
+        <div className="relative flex h-16 items-center justify-between gap-4 md:h-[4.75rem]">
+          {/* Logo — the source asset carries a lot of transparent padding, so it is
+              scaled and offset to crop back to the visible wordmark. */}
+          <a
             href="/"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="group relative block h-14 w-[12rem] shrink-0 sm:w-[14rem] md:h-16 md:w-[16rem] lg:h-[4.5rem] lg:w-[18rem]"
+            aria-label="Open Energy Services — home"
+            className="group relative block h-[2.2rem] w-[10.2rem] shrink-0 md:h-[2.72rem] md:w-[12.6rem]"
           >
-            <img 
-              src="/OEMLogo.png" 
-              alt="Open Energy Services Logo" 
-              className="pointer-events-none absolute left-[-1.75rem] top-[-2.7rem] h-[8.75rem] max-w-none object-contain scale-[1.4] sm:scale-[1.5] origin-[25%_center] transition-transform duration-300 group-hover:scale-[1.45] sm:group-hover:scale-[1.55] md:left-[-2rem] md:top-[-3rem] md:h-[10rem] lg:left-[-2.35rem] lg:top-[-3.55rem] lg:h-[11.5rem]"
+            <img
+              src="/OEMLogo.png"
+              alt="Open Energy Services"
+              className="pointer-events-none absolute left-[-3.83rem] top-[-4.48rem] h-[11.68rem] max-w-none object-contain transition-transform duration-300 md:left-[-4.74rem] md:top-[-5.54rem] md:h-[14.43rem]"
             />
-          </motion.a>
-          
-          <div className="hidden flex-1 items-center justify-center gap-7 lg:flex xl:gap-9">
+          </a>
+
+          <div className="hidden flex-1 items-center justify-center gap-8 lg:flex xl:gap-10">
             {navLinks.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className={`group relative whitespace-nowrap py-2 text-[15px] font-semibold tracking-tight transition-colors duration-200 ${
+                className={`group relative whitespace-nowrap py-2 text-[15px] font-medium tracking-tight transition-colors duration-200 ${
                   isActive(item.href)
                     ? 'text-primary-navy'
                     : 'text-slate-500 hover:text-primary-navy'
@@ -79,22 +82,20 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="hidden shrink-0 items-center lg:flex">
-            <motion.a 
+            <a
               href="/eligibility"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald px-5 py-3 text-[15px] font-semibold text-white shadow-[0_12px_28px_-12px_rgba(26,174,99,0.7)] transition-all hover:bg-emerald/90 hover:shadow-[0_16px_34px_-12px_rgba(26,174,99,0.8)]"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald px-5 py-3 text-[15px] font-semibold text-white shadow-[0_12px_26px_-14px_rgba(26,174,99,0.75)] transition-colors duration-200 hover:bg-emerald-600"
             >
               Get started
               <ArrowRight size={18} />
-            </motion.a>
+            </a>
           </div>
 
           <div className="lg:hidden">
-            <button 
-              onClick={() => setIsOpen(!isOpen)} 
+            <button
+              onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
-              className="rounded-xl p-2 text-primary-navy transition-colors hover:bg-slate-100"
+              className="rounded-lg p-2 text-primary-navy transition-colors hover:bg-slate-100"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -105,18 +106,18 @@ export const Navbar: React.FC = () => {
       {/* Mobile menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="absolute left-0 top-full mt-3 w-full overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-xl lg:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-b border-slate-200 bg-white shadow-xl lg:hidden"
           >
-            <div className="space-y-2 px-6 pb-6 pt-4">
+            <div className="container space-y-1 py-4">
               {navLinks.map((item) => (
-                <a 
+                <a
                   key={item.name}
-                  href={item.href} 
-                  className={`block rounded-2xl px-3 py-3 text-base font-semibold tracking-tight transition-colors hover:bg-slate-50 ${
+                  href={item.href}
+                  className={`block rounded-lg px-3 py-3 text-base font-semibold tracking-tight transition-colors hover:bg-slate-50 ${
                     isActive(item.href) ? 'text-emerald' : 'text-text hover:text-primary-navy'
                   }`}
                   onClick={() => setIsOpen(false)}
@@ -124,17 +125,17 @@ export const Navbar: React.FC = () => {
                   {item.name}
                 </a>
               ))}
-              <a 
+              <a
                 href="/eligibility"
                 onClick={() => setIsOpen(false)}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald px-6 py-4 text-base font-semibold text-white shadow-lg shadow-emerald/20"
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-emerald px-6 py-4 text-base font-semibold text-white"
               >
                 Get started
                 <ArrowRight size={18} />
               </a>
-              <button 
+              <button
                 onClick={() => { setIsOpen(false); setIsModalOpen(true); }}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 px-6 py-4 text-base font-semibold text-white shadow-soft transition-colors hover:bg-orange-600"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-4 text-base font-semibold text-primary-navy"
               >
                 <Upload size={20} />
                 Upload Bill
