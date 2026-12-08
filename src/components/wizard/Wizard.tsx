@@ -72,6 +72,10 @@ export const Wizard: React.FC = () => {
         phone: formData.phone,
         email: formData.email,
         postcode: formData.postcode,
+        propertyType: formData.propertyType,
+        heatingSource: formData.heatingSource,
+        ownership: formData.ownership,
+        hasMortgage: formData.hasMortgage,
         source: 'Website - Eligibility',
       });
 

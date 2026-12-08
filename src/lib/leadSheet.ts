@@ -28,6 +28,14 @@ export type LeadPayload = {
   postcode?: string;
   /** Shown in the sheet's `platform` column, so sources stay distinguishable. */
   source: string;
+  // Answers beyond contact details. Each is written to its own column for
+  // website leads and forwarded on to the CRM.
+  propertyType?: string;
+  heatingSource?: string;
+  ownership?: string;
+  hasMortgage?: string;
+  contactTime?: string;
+  message?: string;
 };
 
 export function sendLeadToSheet(payload: LeadPayload): void {
