@@ -14,6 +14,9 @@ export const CTASection: React.FC = () => {
 
       <div className="container relative z-10">
         <div className="mx-auto max-w-4xl rounded-[2.5rem] border border-white/10 bg-white/[0.03] px-6 py-10 text-center shadow-[0_30px_90px_-40px_rgba(0,0,0,0.6)] backdrop-blur-sm md:px-10 md:py-12">
+          <span className="mb-4 inline-flex items-center rounded-full border border-emerald/30 bg-emerald/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald">
+            Next steps
+          </span>
           <motion.h2 
             className="mb-6 text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl lg:text-[3.6rem]"
           >
@@ -32,7 +35,7 @@ export const CTASection: React.FC = () => {
           >
             <a 
               href="/eligibility?utm_source=internal&utm_medium=website&utm_campaign=bottom_cta"
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald px-8 py-4 text-base font-semibold text-white shadow-lg transition-all hover:bg-emerald-600 hover:shadow-emerald/20 sm:w-auto"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald px-8 py-4 text-base font-semibold text-white transition-all shadow-[0_14px_34px_-12px_rgba(26,174,99,0.65)] hover:bg-emerald-600 hover:shadow-[0_18px_44px_-12px_rgba(26,174,99,0.8)] sm:w-auto"
             >
               Check My Eligibility
               <ArrowRight size={20} />

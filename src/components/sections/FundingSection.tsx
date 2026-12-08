@@ -30,9 +30,9 @@ export const FundingSection: React.FC = () => {
           
           <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
             <div className="text-white">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-emerald-light/90">
+              <span className="mb-4 inline-flex items-center rounded-full border border-emerald-light/25 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald-light">
                 Funding Guidance
-              </p>
+              </span>
               <h2 className="mb-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl lg:text-[3.05rem]">
                 Could you qualify for government funding?
               </h2>

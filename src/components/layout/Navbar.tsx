@@ -63,7 +63,7 @@ export const Navbar: React.FC = () => {
               href="/eligibility"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center rounded-2xl bg-emerald px-5 py-3 text-[15px] font-semibold text-white shadow-soft transition-all hover:bg-emerald/90 hover:shadow-lg hover:shadow-emerald/25"
+              className="inline-flex items-center justify-center rounded-2xl bg-emerald px-5 py-3 text-[15px] font-semibold text-white transition-all shadow-[0_12px_28px_-12px_rgba(26,174,99,0.7)] hover:bg-emerald/90 hover:shadow-[0_16px_34px_-12px_rgba(26,174,99,0.8)]"
             >
               <span className="relative z-10">Check My Eligibility</span>
             </motion.a>

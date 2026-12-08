@@ -34,11 +34,17 @@ export const FAQ: React.FC = () => {
     <section id="faq" className="relative bg-white py-14 md:py-16 lg:py-20">
       <div className="container max-w-4xl">
         <div className="mb-14 text-center">
+          <span className="inline-flex items-center rounded-full border border-emerald/20 bg-emerald-light/60 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald">
+            Support
+          </span>
           <motion.h2 
-            className="mb-5 text-3xl font-bold tracking-tight text-primary-navy md:text-4xl lg:text-[3.05rem]"
+            className="mt-5 mb-4 text-3xl font-bold tracking-tight text-primary-navy md:text-4xl lg:text-[3.05rem]"
           >
             Frequently asked questions
           </motion.h2>
+          <p className="mx-auto max-w-2xl text-lg text-slate-600">
+            Everything you need to know about independent advice, funding and installer matching.
+          </p>
         </div>
 
         <div className="space-y-4">
@@ -46,7 +52,9 @@ export const FAQ: React.FC = () => {
             <motion.div 
               key={index}
               transition={{ delay: index * 0.1 }}
-              className="overflow-hidden rounded-[1.6rem] border border-slate-200 bg-bg-grey"
+              className={`overflow-hidden rounded-[1.6rem] border transition-colors ${
+                openIndex === index ? 'border-emerald/30 bg-white' : 'border-slate-200 bg-bg-grey'
+              }`}
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}

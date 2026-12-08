@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, TrendingDown, ShieldCheck, PoundSterling, MapPin } from 'lucide-react';
+import { ArrowRight, ShieldCheck, PoundSterling, MapPin } from 'lucide-react';
 import { Wizard } from '../wizard/Wizard';
 
 const trustPoints = [
@@ -24,7 +24,7 @@ export const Hero: React.FC = () => {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-dark/95 via-primary-navy/80 to-primary-navy/40" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-dark/90 via-transparent to-primary-dark/50" />
 
-      <div className="container relative py-24 md:py-28">
+      <div className="container relative pb-24 pt-32 md:pb-28 md:pt-40">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           {/* Left: message + proof */}
           <div className="max-w-2xl">
@@ -41,8 +41,13 @@ export const Hero: React.FC = () => {
               href="/blog/derby-pub-saves-25-percent-on-energy-bills"
               className="group mb-8 flex w-full max-w-md items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.06] p-3.5 backdrop-blur-md transition-all duration-200 hover:border-emerald/40 hover:bg-white/[0.12]"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald/15 text-emerald">
-                <TrendingDown size={22} />
+              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15">
+                <img
+                  src="/derby-pub-saves-25-percent-on-energy-bills/image.png"
+                  alt="The Jolly Potters pub"
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald">

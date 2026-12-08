@@ -36,6 +36,7 @@ const faqSchema = {
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <Hero client:load />
+  <Testimonials client:visible />
   <AudienceSelection client:load />
   <TrustBar client:load />
   <ServicesMarquee client:visible />
@@ -44,7 +45,6 @@ const faqSchema = {
   <ServicesGrid client:visible />
   <FundingSection client:load />
   <UKCoverage client:visible />
-  <Testimonials client:visible />
   <Accreditations client:visible />
   <FAQ client:visible />
   <CTASection client:visible />

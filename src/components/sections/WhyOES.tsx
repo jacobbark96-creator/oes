@@ -53,6 +53,9 @@ export const WhyOES: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="flex-1 w-full"
           >
+            <span className="mb-4 inline-flex items-center rounded-full border border-emerald/20 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald">
+              Why Open Energy Services
+            </span>
             <h2 className="mb-6 md:mb-8 text-2xl md:text-3xl font-bold leading-tight tracking-tight text-primary-navy lg:text-[3.1rem]">
               Why use OES?
             </h2>
