@@ -16,9 +16,6 @@ type Audience = {
   callout?: { title: string; subtitle: string; href: string };
 };
 
-const cardImage = (prompt: string) =>
-  `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(prompt)}&image_size=landscape_16_9`;
-
 const audiences: Audience[] = [
   {
     id: 'business',
@@ -29,9 +26,7 @@ const audiences: Audience[] = [
       'Energy procurement, solar installations, battery storage, energy efficiency and commercial funding.',
     cta: 'Explore Business Solutions',
     link: '/commercial-solar',
-    image: cardImage(
-      'modern commercial glass office building exterior, corporate architecture, golden hour, professional photograph'
-    ),
+    image: '/audiences/business.jpg',
     accentText: 'text-blue-600',
     accentBar: 'bg-blue-600'
   },
@@ -44,9 +39,7 @@ const audiences: Audience[] = [
       'Solar, battery storage, heating, insulation and access to available grants and funding.',
     cta: 'Explore Home Solutions',
     link: '/#homeowners',
-    image: cardImage(
-      'UK suburban house with solar panels on the roof, bright daylight, greenery, photorealistic'
-    ),
+    image: '/audiences/homeowners.jpg',
     accentText: 'text-emerald',
     accentBar: 'bg-emerald',
     callout: {
@@ -64,9 +57,7 @@ const audiences: Audience[] = [
       'Energy efficiency improvements, retrofit programmes, compliance, funding and installer support.',
     cta: 'Explore Landlord Solutions',
     link: '/#landlords',
-    image: cardImage(
-      'row of traditional British red brick terraced houses, residential street, UK, photorealistic'
-    ),
+    image: '/audiences/landlords.jpg',
     accentText: 'text-orange-500',
     accentBar: 'bg-orange-500'
   }
