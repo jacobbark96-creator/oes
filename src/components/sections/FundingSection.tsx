@@ -19,7 +19,7 @@ export const FundingSection: React.FC = () => {
   }, [options.length]);
 
   return (
-    <section id="funding" className="bg-white py-[4.5rem] md:py-20 lg:py-24">
+    <section id="funding" className="bg-white py-14 md:py-16 lg:py-20">
       <div className="container">
         <motion.div 
           className="relative overflow-hidden rounded-[2.5rem] border border-emerald/20 bg-[linear-gradient(135deg,#0E2341_0%,#102C53_54%,#1AAE63_130%)] p-8 shadow-[0_30px_90px_-36px_rgba(14,35,65,0.42)] md:p-12 lg:p-14"
@@ -36,7 +36,7 @@ export const FundingSection: React.FC = () => {
               <h2 className="mb-5 text-3xl font-bold leading-tight tracking-tight md:text-4xl lg:text-[3.05rem]">
                 Could you qualify for government funding?
               </h2>
-              <p className="mb-8 max-w-2xl text-lg leading-relaxed text-slate-100/88">
+              <p className="mb-8 max-w-2xl text-lg leading-relaxed text-slate-100/90">
                 We are specialists in navigating the complex landscape of UK energy grants. We can assess your property and circumstances to find out if you're eligible for free or partially funded upgrades.
               </p>
               
@@ -48,7 +48,7 @@ export const FundingSection: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.5 }}
-                    className="absolute inset-0 flex items-center gap-3 rounded-2xl border border-white/14 bg-white/10 p-4 backdrop-blur-md"
+                    className="absolute inset-0 flex items-center gap-3 rounded-2xl border border-white/[0.14] bg-white/10 p-4 backdrop-blur-md"
                   >
                     <CheckCircle2 size={20} className="text-emerald-light flex-shrink-0" />
                     <span className="font-semibold text-sm text-white">{options[currentIndex]}</span>
@@ -66,7 +66,7 @@ export const FundingSection: React.FC = () => {
             </div>
 
             <div className="relative hidden min-h-[340px] lg:block">
-              <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-white/14 bg-white/8 shadow-glass backdrop-blur-sm">
+              <div className="absolute inset-0 overflow-hidden rounded-[2rem] border border-white/[0.14] bg-white/[0.08] shadow-glass backdrop-blur-sm">
                 <img 
                   src="/funding-documents.jpg" 
                   alt="Government funding and grants documentation"
@@ -76,7 +76,7 @@ export const FundingSection: React.FC = () => {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-primary-navy/35 mix-blend-multiply" />
-                <div className="absolute bottom-6 left-6 right-6 rounded-[1.5rem] border border-white/14 bg-white/10 p-5 text-white backdrop-blur-md">
+                <div className="absolute bottom-6 left-6 right-6 rounded-[1.5rem] border border-white/[0.14] bg-white/10 p-5 text-white backdrop-blur-md">
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-light/90">
                     We Translate Complexity
                   </p>

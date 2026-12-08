@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export const CTASection: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-primary-navy py-[4.5rem] md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-primary-navy py-14 md:py-16 lg:py-20">
       {/* Optimized Background Elements */}
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[radial-gradient(circle,rgba(26,174,99,0.08)_0%,transparent_70%)] translate-x-1/3 -translate-y-1/3 pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(255,255,255,0.04)_0%,transparent_70%)] -translate-x-1/3 translate-y-1/3 pointer-events-none" />

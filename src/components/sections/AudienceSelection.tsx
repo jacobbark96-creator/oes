@@ -2,7 +2,20 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Building2, Home, Key, ArrowRight } from 'lucide-react';
 
-const audiences = [
+type Audience = {
+  id: string;
+  title: string;
+  icon: React.ComponentType<{ size?: number | string; className?: string }>;
+  description: string;
+  cta: string;
+  link: string;
+  color: string;
+  iconColor: string;
+  iconBg: string;
+  callout?: { title: string; cta: string; href: string };
+};
+
+const audiences: Audience[] = [
   {
     id: 'business',
     title: 'I\'m a Business',
@@ -23,7 +36,12 @@ const audiences = [
     link: '/#homeowners',
     color: 'from-emerald-50 to-emerald-100/50',
     iconColor: 'text-emerald',
-    iconBg: 'bg-emerald-light'
+    iconBg: 'bg-emerald-light',
+    callout: {
+      title: 'Do you have a mortgage with Lloyds, Halifax or Barclays?',
+      cta: 'Claim your up to £2,000 cashback. Find out how',
+      href: '/eligibility?utm_source=internal&utm_medium=website&utm_campaign=mortgage_cashback'
+    }
   },
   {
     id: 'landlord',
@@ -40,7 +58,7 @@ const audiences = [
 
 export const AudienceSelection: React.FC = () => {
   return (
-    <section className="relative z-20 -mt-8 pb-20">
+    <section className="relative z-20 pt-12 pb-16">
       <div className="container">
         {/* Changed from strict grid to a flex container that acts as a horizontal carousel on mobile and a grid on desktop */}
         <div 
@@ -48,11 +66,10 @@ export const AudienceSelection: React.FC = () => {
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {audiences.map((audience, index) => (
-            <motion.a
+            <motion.div
               key={audience.id}
-              href={audience.link}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`w-[85vw] sm:w-[320px] md:w-auto shrink-0 md:shrink snap-center snap-always group relative overflow-hidden rounded-[2rem] border border-slate-200/60 bg-gradient-to-br ${audience.color} p-8 shadow-soft transition-all hover:-translate-y-1 hover:shadow-xl`}
+              className={`w-[85vw] sm:w-[320px] md:w-auto shrink-0 md:shrink snap-center snap-always group relative flex flex-col overflow-hidden rounded-[2rem] border border-slate-200/60 bg-gradient-to-br ${audience.color} p-8 shadow-soft transition-all hover:-translate-y-1 hover:shadow-xl`}
             >
               <div className="relative z-10 flex flex-col h-full">
                 <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${audience.iconBg} ${audience.iconColor} transition-transform group-hover:scale-110`}>
@@ -63,16 +80,34 @@ export const AudienceSelection: React.FC = () => {
                   {audience.title}
                 </h3>
                 
-                <p className="mb-8 text-[15px] leading-relaxed text-slate-600 flex-grow">
+                <p className="mb-6 text-[15px] leading-relaxed text-slate-600 flex-grow">
                   {audience.description}
                 </p>
+
+                {audience.callout && (
+                  <a
+                    href={audience.callout.href}
+                    className="mb-5 block rounded-2xl border border-emerald/25 bg-white/70 p-4 text-[13px] leading-relaxed shadow-sm transition-colors hover:border-emerald hover:bg-white"
+                  >
+                    <span className="block font-semibold text-primary-navy">
+                      {audience.callout.title}
+                    </span>
+                    <span className="mt-1.5 inline-flex items-center gap-1 font-semibold text-emerald">
+                      {audience.callout.cta}
+                      <ArrowRight size={14} />
+                    </span>
+                  </a>
+                )}
                 
-                <div className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary-navy transition-colors group-hover:text-emerald mt-auto">
+                <a
+                  href={audience.link}
+                  className="inline-flex items-center gap-2 text-[15px] font-semibold text-primary-navy transition-colors group-hover:text-emerald mt-auto"
+                >
                   {audience.cta}
                   <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                </div>
+                </a>
               </div>
-            </motion.a>
+            </motion.div>
           ))}
         </div>
       </div>

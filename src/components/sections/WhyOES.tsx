@@ -27,7 +27,7 @@ export const WhyOES: React.FC = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-bg-grey py-[4.5rem] md:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-bg-grey py-14 md:py-16 lg:py-20">
       <div className="container relative z-10">
         <div className="flex flex-row items-stretch gap-6 md:gap-10 lg:gap-16">
           <motion.div
@@ -59,7 +59,7 @@ export const WhyOES: React.FC = () => {
 
             <div className="flex flex-col gap-4 md:gap-5">
               {benefits.map((benefit, index) => (
-                <div key={index} className="flex items-start gap-3 md:gap-4 rounded-[1.5rem] border border-white/80 bg-white/72 p-4 md:p-5 shadow-sm backdrop-blur-sm transition-all hover:bg-white">
+                <div key={index} className="flex items-start gap-3 md:gap-4 rounded-[1.5rem] border border-white/80 bg-white/70 p-4 md:p-5 shadow-sm backdrop-blur-sm transition-all hover:bg-white">
                   <div className="mt-1 flex h-6 w-6 md:h-8 md:w-8 flex-shrink-0 items-center justify-center rounded-full bg-emerald-light">
                     <CheckCircle2 className="h-3 w-3 md:h-4 md:w-4 text-emerald" />
                   </div>

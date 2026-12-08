@@ -3,29 +3,48 @@ import Layout from '../layouts/Layout.astro';
 import { Hero } from '../components/sections/Hero';
 import { AudienceSelection } from '../components/sections/AudienceSelection';
 import { TrustBar } from '../components/sections/TrustBar';
+import { ServicesMarquee } from '../components/sections/ServicesMarquee';
 import { HowWeHelp } from '../components/sections/HowWeHelp';
 import { HowItWorks } from '../components/sections/HowItWorks';
 import { ServicesGrid } from '../components/sections/ServicesGrid';
 import { FundingSection } from '../components/sections/FundingSection';
 import { WhyOES } from '../components/sections/WhyOES';
 import { UKCoverage } from '../components/sections/UKCoverage';
+import { Testimonials } from '../components/sections/Testimonials';
 import { Accreditations } from '../components/sections/Accreditations';
-import { FAQ } from '../components/sections/FAQ';
+import { FAQ, faqItems } from '../components/sections/FAQ';
 import { CTASection } from '../components/sections/CTASection';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <Layout 
   title="Independent Energy Consultancy | Open Energy Services" 
   description="Open Energy Services helps homeowners, landlords, and businesses access government funding and connect with trusted, accredited installation partners across the UK."
 >
-  <Hero />
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <Hero client:load />
   <AudienceSelection client:load />
   <TrustBar client:load />
+  <ServicesMarquee client:visible />
   <WhyOES client:visible />
   <HowItWorks client:visible />
   <ServicesGrid client:visible />
   <FundingSection client:load />
   <UKCoverage client:visible />
+  <Testimonials client:visible />
   <Accreditations client:visible />
   <FAQ client:visible />
   <CTASection client:visible />

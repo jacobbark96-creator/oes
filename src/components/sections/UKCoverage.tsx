@@ -56,7 +56,7 @@ const PINS = [
 
 export const UKCoverage: React.FC = () => {
   return (
-    <section className="relative overflow-hidden border-y border-slate-100 bg-white py-[4.5rem] md:py-20 lg:py-24">
+    <section className="relative overflow-hidden border-y border-slate-100 bg-white py-14 md:py-16 lg:py-20">
       <div className="container relative z-10">
         <div className="flex flex-row items-center gap-4 md:gap-10 lg:gap-16">
           

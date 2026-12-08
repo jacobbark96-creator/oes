@@ -31,8 +31,8 @@ export const Navbar: React.FC = () => {
         <div
           className={`flex items-center justify-between rounded-[28px] border px-4 py-3 shadow-soft transition-all duration-500 md:px-6 ${
             scrolled
-              ? 'border-slate-200/80 bg-white/88 backdrop-blur-xl'
-              : 'border-white/60 bg-white/72 backdrop-blur-lg'
+              ? 'border-slate-200/80 bg-white'
+              : 'border-slate-200/60 bg-white'
           }`}
         >
           <motion.a 
@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
                 key={item.name}
                 href={item.href} 
                 whileHover={{ y: -2 }}
-                className="text-[15px] font-medium tracking-tight text-primary-navy/82 transition-colors duration-300 hover:text-primary-navy"
+                className="text-[15px] font-medium tracking-tight text-primary-navy/80 transition-colors duration-300 hover:text-primary-navy"
               >
                 {item.name}
               </motion.a>
@@ -63,7 +63,7 @@ export const Navbar: React.FC = () => {
               href="/eligibility"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center rounded-2xl bg-primary-navy px-5 py-3 text-[15px] font-semibold text-white shadow-soft transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-navy/15"
+              className="inline-flex items-center justify-center rounded-2xl bg-emerald px-5 py-3 text-[15px] font-semibold text-white shadow-soft transition-all hover:bg-emerald/90 hover:shadow-lg hover:shadow-emerald/25"
             >
               <span className="relative z-10">Check My Eligibility</span>
             </motion.a>
@@ -114,7 +114,7 @@ export const Navbar: React.FC = () => {
               <a 
                 href="/eligibility"
                 onClick={() => setIsOpen(false)}
-                className="mt-3 flex w-full items-center justify-center rounded-2xl bg-primary-navy px-6 py-4 text-base font-semibold text-white shadow-soft"
+                className="mt-3 flex w-full items-center justify-center rounded-2xl bg-emerald px-6 py-4 text-base font-semibold text-white shadow-lg shadow-emerald/20"
               >
                 Check My Eligibility
               </a>

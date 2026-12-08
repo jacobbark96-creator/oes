@@ -39,7 +39,7 @@ export const HowItWorks: React.FC = () => {
   ];
 
   return (
-    <section id="how-it-works" className="relative bg-bg-grey py-[4.5rem] md:py-20 lg:py-24">
+    <section id="how-it-works" className="relative bg-bg-grey py-14 md:py-16 lg:py-20">
       <div className="container max-w-4xl relative z-10">
         <div className="mb-14 text-center">
           <motion.h2 
@@ -56,7 +56,7 @@ export const HowItWorks: React.FC = () => {
           <motion.a 
             transition={{ delay: 0.2 }}
             href="/eligibility"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary-navy px-8 py-4 text-base font-semibold text-white shadow-soft transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-navy/20"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald px-8 py-4 text-base font-semibold text-white shadow-soft transition-all hover:bg-emerald/90 hover:shadow-lg hover:shadow-emerald/20"
           >
             Check My Eligibility
           </motion.a>

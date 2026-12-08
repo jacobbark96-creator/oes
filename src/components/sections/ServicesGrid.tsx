@@ -44,7 +44,7 @@ export const ServicesGrid: React.FC = () => {
   ];
 
   return (
-    <section id="services" className="relative bg-white py-[4.5rem] md:py-20 lg:py-24">
+    <section id="services" className="relative bg-white py-14 md:py-16 lg:py-20">
       <div className="container relative z-10">
         <div className="mx-auto mb-14 max-w-3xl text-center">
           <motion.h2 

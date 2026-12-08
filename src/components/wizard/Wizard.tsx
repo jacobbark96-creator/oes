@@ -3,7 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Building2, Building, Home as BungalowIcon, Flame, Zap, Droplet, Settings, CheckCircle2, ArrowRight, ArrowLeft, Loader2, User, Mail, Phone, MapPin } from 'lucide-react';
 import { sendLeadToSheet } from '../../lib/leadSheet';
 
-export const Wizard: React.FC = () => {
+interface WizardProps {
+  /**
+   * Set when the wizard is embedded partway down a page (e.g. the homepage
+   * hero), so answering a step doesn't jump the visitor back to the top.
+   */
+  inline?: boolean;
+}
+
+export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   
@@ -24,13 +32,35 @@ export const Wizard: React.FC = () => {
   };
 
   const nextStep = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!inline) window.scrollTo({ top: 0, behavior: 'smooth' });
     setStep(s => s + 1);
   };
   
   const prevStep = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!inline) window.scrollTo({ top: 0, behavior: 'smooth' });
     setStep(s => s - 1);
+  };
+
+  // Illustrative annual saving range, derived from the answers given so far.
+  const estimateAnnualSavings = (): [number, number] => {
+    const baseByProperty: Record<string, [number, number]> = {
+      detached: [380, 620],
+      'semi-detached': [300, 500],
+      terraced: [240, 420],
+      flat: [160, 300],
+      bungalow: [280, 460],
+    };
+    const heatingMultiplier: Record<string, number> = {
+      gas: 1,
+      electric: 1.25,
+      oil: 1.15,
+      'heat-pump': 0.7,
+      other: 0.9,
+    };
+    const [low, high] = baseByProperty[formData.propertyType] ?? [240, 420];
+    const multiplier = heatingMultiplier[formData.heatingSource] ?? 1;
+    const round = (n: number) => Math.round((n * multiplier) / 10) * 10;
+    return [round(low), round(high)];
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -122,6 +152,7 @@ export const Wizard: React.FC = () => {
 
   const totalSteps = 5;
   const progress = ((step - 1) / totalSteps) * 100;
+  const [estLow, estHigh] = estimateAnnualSavings();
 
   return (
     <div className="w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative min-h-[300px] md:min-h-[500px]">
@@ -409,9 +440,27 @@ export const Wizard: React.FC = () => {
                 <CheckCircle2 className="w-8 h-8 md:w-10 md:h-10 text-emerald" />
               </div>
               <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-2 md:mb-4 tracking-tight">Details Received!</h2>
-              <p className="text-sm md:text-lg text-slate-600 mb-6 md:mb-8 font-medium max-w-md mx-auto">
+              <p className="text-sm md:text-lg text-slate-600 mb-6 font-medium max-w-md mx-auto">
                 Thank you, {formData.firstName}. Our funding specialists are reviewing your details and will be in touch shortly to confirm your eligibility.
               </p>
+
+              <div className="mx-auto mb-6 max-w-md rounded-2xl border border-emerald/20 bg-emerald-light/40 p-5 text-left md:mb-8">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald">
+                  Your estimated annual saving
+                </p>
+                <p className="mt-1 text-2xl font-bold text-primary-navy md:text-3xl">
+                  £{estLow.toLocaleString()} – £{estHigh.toLocaleString()}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                  An illustrative estimate based on your answers. Actual savings depend on your usage, tariff and the upgrades installed.
+                </p>
+                {formData.hasMortgage === 'Yes' && (
+                  <p className="mt-3 border-t border-emerald/20 pt-3 text-xs font-semibold text-primary-navy">
+                    You may also qualify for up to £2,000 mortgage cashback with Lloyds, Halifax or Barclays.
+                  </p>
+                )}
+              </div>
+
               <a 
                 href="/"
                 className="inline-flex bg-primary-navy text-white px-6 py-2.5 md:px-8 md:py-3.5 rounded-xl font-bold hover:bg-primary-dark transition-all text-sm md:text-base"

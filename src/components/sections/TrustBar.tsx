@@ -25,9 +25,9 @@ export const TrustBar: React.FC = () => {
   }, [items.length]);
 
   return (
-    <section className="relative z-20 -mt-3 bg-transparent pb-6 md:pb-8">
+    <section className="relative z-20 bg-transparent pb-14 md:pb-16">
       <div className="container max-w-3xl">
-        <div className="flex min-h-[140px] items-center justify-center rounded-[2rem] border border-primary-navy/10 bg-white/88 p-6 shadow-[0_26px_80px_-34px_rgba(14,35,65,0.24)] backdrop-blur-xl">
+        <div className="flex min-h-[140px] items-center justify-center rounded-[2rem] border border-primary-navy/10 bg-white/90 p-6 shadow-[0_26px_80px_-34px_rgba(14,35,65,0.24)] backdrop-blur-xl">
           
           <AnimatePresence mode="wait">
             <motion.div
