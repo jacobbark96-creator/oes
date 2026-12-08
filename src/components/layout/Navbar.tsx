@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Upload } from 'lucide-react';
+import { Menu, X, Upload, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UploadBillModal } from '../ui/UploadBillModal';
 
@@ -7,39 +7,47 @@ export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [pathname, setPathname] = useState('/');
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
+    handleScroll();
+    setPathname(window.location.pathname);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'About OES', href: '/about' },
-    { name: 'Solutions', href: '/services' },
-    { name: 'Funding', href: '/funding' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Resources', href: '/resources' },
-    { name: 'Contact', href: '/contact' },
+    { name: 'Home', href: '/' },
+    { name: 'Business', href: '/commercial-solar' },
+    { name: 'Homeowners', href: '/#homeowners' },
+    { name: 'Landlords', href: '/#landlords' },
+    { name: 'About', href: '/about' },
   ];
+
+  const isActive = (href: string) => {
+    const path = href.split('#')[0];
+    if (path === '/') return pathname === '/';
+    return pathname === path || pathname.startsWith(`${path}/`);
+  };
 
   return (
     <nav className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6 md:pt-5">
       <div className="container">
         <div
-          className={`flex items-center justify-between rounded-[28px] border px-4 py-3 shadow-soft transition-all duration-500 md:px-6 ${
+          className={`relative flex items-center justify-between rounded-[28px] border px-4 py-3 transition-all duration-500 md:px-6 ${
             scrolled
-              ? 'border-slate-200/80 bg-white'
-              : 'border-slate-200/60 bg-white'
+              ? 'border-slate-200/80 bg-white shadow-[0_20px_45px_-30px_rgba(14,35,65,0.4)]'
+              : 'border-slate-200/60 bg-white shadow-soft'
           }`}
         >
           <motion.a 
             href="/"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="group relative block h-14 w-[12rem] sm:w-[14rem] md:h-16 md:w-[16rem] lg:h-[4.5rem] lg:w-[18rem]"
+            className="group relative block h-14 w-[12rem] shrink-0 sm:w-[14rem] md:h-16 md:w-[16rem] lg:h-[4.5rem] lg:w-[18rem]"
           >
             <img 
               src="/OEMLogo.png" 
@@ -48,35 +56,38 @@ export const Navbar: React.FC = () => {
             />
           </motion.a>
           
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden flex-1 items-center justify-center gap-7 lg:flex xl:gap-9">
             {navLinks.map((item) => (
-              <motion.a 
+              <a
                 key={item.name}
-                href={item.href} 
-                whileHover={{ y: -2 }}
-                className="text-[15px] font-medium tracking-tight text-primary-navy/80 transition-colors duration-300 hover:text-primary-navy"
+                href={item.href}
+                className={`group relative whitespace-nowrap py-2 text-[15px] font-semibold tracking-tight transition-colors duration-200 ${
+                  isActive(item.href)
+                    ? 'text-primary-navy'
+                    : 'text-slate-500 hover:text-primary-navy'
+                }`}
               >
                 {item.name}
-              </motion.a>
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-emerald transition-transform duration-200 ${
+                    isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
+              </a>
             ))}
+          </div>
+
+          <div className="hidden shrink-0 items-center lg:flex">
             <motion.a 
               href="/eligibility"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center justify-center rounded-2xl bg-emerald px-5 py-3 text-[15px] font-semibold text-white transition-all shadow-[0_12px_28px_-12px_rgba(26,174,99,0.7)] hover:bg-emerald/90 hover:shadow-[0_16px_34px_-12px_rgba(26,174,99,0.8)]"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald px-5 py-3 text-[15px] font-semibold text-white shadow-[0_12px_28px_-12px_rgba(26,174,99,0.7)] transition-all hover:bg-emerald/90 hover:shadow-[0_16px_34px_-12px_rgba(26,174,99,0.8)]"
             >
-              <span className="relative z-10">Check My Eligibility</span>
+              Get started
+              <ArrowRight size={18} />
             </motion.a>
-            <motion.button 
-              onClick={() => setIsModalOpen(true)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Upload Bill"
-              title="Upload Bill"
-              className="inline-flex items-center justify-center rounded-2xl bg-orange-500 p-3 text-white shadow-soft transition-all hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-500/20"
-            >
-              <Upload size={20} />
-            </motion.button>
           </div>
 
           <div className="lg:hidden">
@@ -105,7 +116,9 @@ export const Navbar: React.FC = () => {
                 <a 
                   key={item.name}
                   href={item.href} 
-                  className="block rounded-2xl px-3 py-3 text-base font-medium tracking-tight text-text transition-colors hover:bg-slate-50 hover:text-primary-navy"
+                  className={`block rounded-2xl px-3 py-3 text-base font-semibold tracking-tight transition-colors hover:bg-slate-50 ${
+                    isActive(item.href) ? 'text-emerald' : 'text-text hover:text-primary-navy'
+                  }`}
                   onClick={() => setIsOpen(false)}
                 >
                   {item.name}
@@ -114,9 +127,10 @@ export const Navbar: React.FC = () => {
               <a 
                 href="/eligibility"
                 onClick={() => setIsOpen(false)}
-                className="mt-3 flex w-full items-center justify-center rounded-2xl bg-emerald px-6 py-4 text-base font-semibold text-white shadow-lg shadow-emerald/20"
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald px-6 py-4 text-base font-semibold text-white shadow-lg shadow-emerald/20"
               >
-                Check My Eligibility
+                Get started
+                <ArrowRight size={18} />
               </a>
               <button 
                 onClick={() => { setIsOpen(false); setIsModalOpen(true); }}

@@ -3,52 +3,58 @@ import { ArrowRight, ShieldCheck, PoundSterling, MapPin } from 'lucide-react';
 import { Wizard } from '../wizard/Wizard';
 
 const trustPoints = [
-  { icon: ShieldCheck, label: 'Independent & impartial advice' },
-  { icon: PoundSterling, label: 'Funding-led recommendations' },
-  { icon: MapPin, label: 'UK-wide installer network' },
+  { icon: ShieldCheck, title: 'Independent', subtitle: 'advice' },
+  { icon: PoundSterling, title: 'Funding-led', subtitle: 'recommendations' },
+  { icon: MapPin, title: 'UK-wide', subtitle: 'installer network' },
 ];
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-primary-dark">
-      {/* Full-bleed background image */}
+    <section className="relative isolate w-full overflow-hidden bg-white">
+      {/* Background photo (right side) */}
       <img
         src="/solar-hero.jpg"
         alt=""
         aria-hidden="true"
         loading="eager"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
       />
 
-      {/* Legibility overlays */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-dark/95 via-primary-navy/80 to-primary-navy/40" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary-dark/90 via-transparent to-primary-dark/50" />
+      {/* Fade the photo into white on the left so the copy stays legible */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-white via-white/90 to-white/10 lg:via-white/80 lg:to-white/0" />
 
-      <div className="container relative pb-24 pt-32 md:pb-28 md:pt-40">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+      <div className="container relative pb-20 pt-36 md:pb-24 md:pt-44">
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
           {/* Left: message + proof */}
-          <div className="max-w-2xl">
-            <h1 className="mb-5 text-[clamp(1.875rem,3.6vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
-              Reduce your <span className="text-emerald">energy costs.</span> Without navigating it alone.
+          <div className="max-w-xl">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-0.5 w-8 rounded-full bg-emerald" />
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald">
+                Independent Energy Advice
+              </span>
+            </div>
+
+            <h1 className="text-[clamp(2.25rem,4.2vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.03em] text-primary-navy">
+              Reduce your <span className="text-emerald">energy costs.</span>
+              <br />
+              Get the right advice.
             </h1>
 
-            <p className="mb-8 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
               Open Energy Services independently assesses your energy needs, identifies the solutions that could work for you, and connects you with trusted accredited partners across the UK.
             </p>
 
             {/* Recent result */}
             <a
               href="/blog/derby-pub-saves-25-percent-on-energy-bills"
-              className="group mb-8 flex w-full max-w-md items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.06] p-3.5 backdrop-blur-md transition-all duration-200 hover:border-emerald/40 hover:bg-white/[0.12]"
+              className="group mt-8 flex w-full max-w-md items-center gap-4 rounded-2xl border border-slate-200 bg-white/85 p-3 shadow-[0_18px_45px_-30px_rgba(14,35,65,0.5)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald/40 hover:shadow-[0_24px_50px_-30px_rgba(14,35,65,0.55)]"
             >
-              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15">
-                <img
-                  src="/derby-pub-saves-25-percent-on-energy-bills/image.png"
-                  alt="The Jolly Potters pub"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </span>
+              <img
+                src="/derby-pub-saves-25-percent-on-energy-bills/image.png"
+                alt="The Jolly Potters pub"
+                loading="lazy"
+                className="h-14 w-14 shrink-0 rounded-full object-cover"
+              />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald">
                   <span className="relative flex h-2 w-2">
@@ -57,21 +63,31 @@ export const Hero: React.FC = () => {
                   </span>
                   Recent result
                 </span>
-                <span className="mt-1 block text-sm font-medium leading-snug text-white/85">
-                  We just saved a pub <span className="font-bold text-white">26%</span> in less than a week
+                <span className="mt-1 block text-sm font-medium leading-snug text-primary-navy">
+                  We helped a pub reduce its energy costs by <span className="font-bold">26%</span> in less than a week.
                 </span>
               </span>
+              <span className="mx-1 hidden h-10 w-px bg-slate-200 sm:block" />
               <ArrowRight
-                size={18}
-                className="shrink-0 text-white/40 transition-all group-hover:translate-x-0.5 group-hover:text-emerald"
+                size={20}
+                className="shrink-0 text-emerald transition-transform group-hover:translate-x-0.5"
               />
             </a>
 
-            <ul className="flex flex-wrap gap-x-8 gap-y-3">
-              {trustPoints.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-2.5 text-sm font-medium text-white/75">
-                  <Icon size={18} className="text-emerald" />
-                  {label}
+            {/* Trust points */}
+            <ul className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              {trustPoints.map(({ icon: Icon, title, subtitle }, index) => (
+                <li
+                  key={title}
+                  className={`flex items-center gap-3 ${
+                    index > 0 ? 'sm:border-l sm:border-slate-200 sm:pl-8' : ''
+                  }`}
+                >
+                  <Icon size={22} className="shrink-0 text-emerald" />
+                  <span className="text-sm font-semibold leading-tight text-primary-navy">
+                    {title}
+                    <span className="block font-medium text-slate-500">{subtitle}</span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -81,7 +97,7 @@ export const Hero: React.FC = () => {
           <div
             id="eligibility-wizard"
             tabIndex={-1}
-            className="w-full scroll-mt-28 outline-none lg:justify-self-end"
+            className="w-full scroll-mt-32 outline-none lg:justify-self-end"
           >
             <Wizard inline />
           </div>
