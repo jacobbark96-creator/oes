@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Phone, ShieldCheck, PoundSterling, MapPin } from 'lucide-react';
+import { ArrowRight, TrendingDown, ShieldCheck, PoundSterling, MapPin } from 'lucide-react';
 import { Wizard } from '../wizard/Wizard';
 
 const trustPoints = [
@@ -9,10 +9,6 @@ const trustPoints = [
 ];
 
 export const Hero: React.FC = () => {
-  const focusWizard = () => {
-    document.getElementById('eligibility-wizard')?.focus({ preventScroll: true });
-  };
-
   return (
     <section className="relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-primary-dark">
       {/* Full-bleed background image */}
@@ -30,7 +26,7 @@ export const Hero: React.FC = () => {
 
       <div className="container relative py-24 md:py-28">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          {/* Left: message + calls to action */}
+          {/* Left: message + proof */}
           <div className="max-w-2xl">
             <h1 className="mb-5 text-[clamp(1.875rem,3.6vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
               Reduce your <span className="text-emerald">energy costs.</span> Without navigating it alone.
@@ -40,43 +36,30 @@ export const Hero: React.FC = () => {
               Open Energy Services independently assesses your energy needs, identifies the solutions that could work for you, and connects you with trusted accredited partners across the UK.
             </p>
 
-            <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <div className="flex flex-col gap-2">
-                <a
-                  href="#eligibility-wizard"
-                  onClick={focusWizard}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald px-7 py-4 text-base font-semibold text-white shadow-lg shadow-emerald/25 transition-colors hover:bg-emerald/90"
-                >
-                  Check My Eligibility
-                  <ArrowRight size={20} />
-                </a>
-                <p className="text-center text-xs font-medium text-white/70">
-                  Free • No obligation • Takes around 60 seconds
-                </p>
-              </div>
-              <a
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-7 py-4 text-base font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:mb-6"
-              >
-                <Phone size={18} />
-                Speak to an Energy Advisor
-              </a>
-            </div>
-
             {/* Recent result */}
             <a
               href="/blog/derby-pub-saves-25-percent-on-energy-bills"
-              className="group mb-8 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-white/[0.15] bg-white/10 px-4 py-3 text-sm font-medium text-white/[0.85] backdrop-blur-sm transition-colors hover:bg-white/20"
+              className="group mb-8 flex w-full max-w-md items-center gap-4 rounded-2xl border border-white/[0.12] bg-white/[0.06] p-3.5 backdrop-blur-md transition-all duration-200 hover:border-emerald/40 hover:bg-white/[0.12]"
             >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald" />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald/15 text-emerald">
+                <TrendingDown size={22} />
               </span>
-              <span>We just saved a pub 26% in less than a week.</span>
-              <span className="inline-flex items-center gap-1 font-semibold text-emerald">
-                Read more
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-emerald">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald" />
+                  </span>
+                  Recent result
+                </span>
+                <span className="mt-1 block text-sm font-medium leading-snug text-white/85">
+                  We just saved a pub <span className="font-bold text-white">26%</span> in less than a week
+                </span>
               </span>
+              <ArrowRight
+                size={18}
+                className="shrink-0 text-white/40 transition-all group-hover:translate-x-0.5 group-hover:text-emerald"
+              />
             </a>
 
             <ul className="flex flex-wrap gap-x-8 gap-y-3">

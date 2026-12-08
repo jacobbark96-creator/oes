@@ -155,7 +155,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   const [estLow, estHigh] = estimateAnnualSavings();
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative min-h-[280px] md:min-h-[420px]">
+    <div className="w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative flex flex-col h-[460px]">
       {/* Progress Bar */}
       {step <= totalSteps && (
         <div className="absolute top-0 left-0 w-full h-1.5 md:h-2 bg-slate-100">
@@ -168,14 +168,15 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
         </div>
       )}
 
-      <div className="p-4 sm:p-5 md:p-8">
+      <div className="flex flex-1 flex-col p-4 sm:p-5 md:p-8">
         {step <= totalSteps && (
           <div className="mb-3 md:mb-8">
             <p className="text-[10px] md:text-sm font-bold text-emerald tracking-wider uppercase mb-1 md:mb-2">Step {step} of {totalSteps}</p>
           </div>
         )}
 
-        <AnimatePresence mode="wait">
+        <div className="flex-1 min-h-0 overflow-y-auto">
+          <AnimatePresence mode="wait">
           {/* STEP 1: Property Type */}
           {step === 1 && (
             <motion.div
@@ -321,11 +322,11 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               transition={{ duration: 0.3 }}
             >
               <h2 className="text-lg md:text-2xl font-bold text-primary-navy mb-1 md:mb-2 tracking-tight">Your Details</h2>
-              <p className="text-xs md:text-base text-slate-600 mb-4 md:mb-8 font-medium">Where should we send your eligibility results?</p>
+              <p className="text-xs md:text-base text-slate-600 mb-3 font-medium">Where should we send your eligibility results?</p>
               
-              <form onSubmit={handleSubmit} className="space-y-3 md:space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5">
-                  <div className="space-y-1.5 md:space-y-2">
+              <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-3">
+                <div className="contents">
+                  <div className="space-y-1.5">
                     <label className="text-xs md:text-sm font-bold text-slate-500">First Name</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 md:pl-4 flex items-center pointer-events-none">
@@ -336,12 +337,12 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                         required
                         value={formData.firstName}
                         onChange={(e) => updateForm('firstName', e.target.value)}
-                        className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 md:py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-sm md:text-base"
+                        className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-sm md:text-base"
                         placeholder="John"
                       />
                     </div>
                   </div>
-                  <div className="space-y-1.5 md:space-y-2">
+                  <div className="space-y-1.5">
                     <label className="text-xs md:text-sm font-bold text-slate-500">Last Name</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 md:pl-4 flex items-center pointer-events-none">
@@ -352,7 +353,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                         required
                         value={formData.lastName}
                         onChange={(e) => updateForm('lastName', e.target.value)}
-                        className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 md:py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-sm md:text-base"
+                        className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-sm md:text-base"
                         placeholder="Doe"
                       />
                     </div>
@@ -370,14 +371,14 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                       required
                       value={formData.email}
                       onChange={(e) => updateForm('email', e.target.value)}
-                      className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 md:py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-sm md:text-base"
+                      className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-sm md:text-base"
                       placeholder="john@example.com"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5">
-                  <div className="space-y-1.5 md:space-y-2">
+                <div className="contents">
+                  <div className="space-y-1.5">
                     <label className="text-xs md:text-sm font-bold text-slate-500">Phone Number</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 md:pl-4 flex items-center pointer-events-none">
@@ -388,12 +389,12 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                         required
                         value={formData.phone}
                         onChange={(e) => updateForm('phone', e.target.value)}
-                        className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 md:py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-sm md:text-base"
+                        className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium text-sm md:text-base"
                         placeholder="07700 900000"
                       />
                     </div>
                   </div>
-                  <div className="space-y-1.5 md:space-y-2">
+                  <div className="space-y-1.5">
                     <label className="text-xs md:text-sm font-bold text-slate-500">Postcode</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 md:pl-4 flex items-center pointer-events-none">
@@ -404,18 +405,18 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                         required
                         value={formData.postcode}
                         onChange={(e) => updateForm('postcode', e.target.value)}
-                        className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 md:py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium uppercase text-sm md:text-base"
+                        className="w-full pl-9 md:pl-11 pr-3 md:pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald/20 focus:border-emerald transition-all outline-none text-primary-navy font-medium uppercase text-sm md:text-base"
                         placeholder="M2 3DE"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2 md:pt-4">
+                <div className="flex items-end">
                   <button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full bg-emerald text-white py-3 md:py-4 rounded-xl font-bold text-sm md:text-base hover:bg-emerald-600 transition-all shadow-soft hover:shadow-lg hover:shadow-emerald/20 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-emerald text-white py-3 rounded-xl font-bold text-sm md:text-base hover:bg-emerald-600 transition-all shadow-soft hover:shadow-lg hover:shadow-emerald/20 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <><Loader2 className="animate-spin" size={20} /> Processing...</>
@@ -434,21 +435,21 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               key="step6"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="text-center py-6 md:py-12"
+              className="text-center py-1 md:py-2"
             >
-              <div className="w-14 h-14 md:w-20 md:h-20 bg-emerald-light rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
-                <CheckCircle2 className="w-8 h-8 md:w-10 md:h-10 text-emerald" />
+              <div className="w-12 h-12 md:w-16 md:h-16 bg-emerald-light rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4">
+                <CheckCircle2 className="w-7 h-7 md:w-9 md:h-9 text-emerald" />
               </div>
-              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-2 md:mb-4 tracking-tight">Details Received!</h2>
-              <p className="text-sm md:text-base text-slate-600 mb-6 font-medium max-w-md mx-auto">
+              <h2 className="text-lg md:text-2xl font-bold text-primary-navy mb-2 tracking-tight">Details Received!</h2>
+              <p className="text-sm md:text-base text-slate-600 mb-4 font-medium max-w-md mx-auto">
                 Thank you, {formData.firstName}. Our funding specialists are reviewing your details and will be in touch shortly to confirm your eligibility.
               </p>
 
-              <div className="mx-auto mb-6 max-w-md rounded-2xl border border-emerald/20 bg-emerald-light/40 p-5 text-left md:mb-8">
+              <div className="mx-auto mb-4 max-w-md rounded-2xl border border-emerald/20 bg-emerald-light/40 p-4 text-left md:mb-5">
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald">
                   Your estimated annual saving
                 </p>
-                <p className="mt-1 text-2xl font-bold text-primary-navy md:text-3xl">
+                <p className="mt-1 text-xl font-bold text-primary-navy md:text-2xl">
                   £{estLow.toLocaleString()} – £{estHigh.toLocaleString()}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-500">
@@ -463,17 +464,18 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
 
               <a 
                 href="/"
-                className="inline-flex bg-primary-navy text-white px-6 py-2.5 md:px-8 md:py-3.5 rounded-xl font-bold hover:bg-primary-dark transition-all text-sm md:text-base"
+                className="inline-flex bg-primary-navy text-white px-6 py-2.5 rounded-xl font-bold hover:bg-primary-dark transition-all text-sm md:text-base"
               >
                 Return to Homepage
               </a>
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
 
         {/* Navigation Buttons (Bottom) */}
         {step > 1 && step <= totalSteps && (
-          <div className="mt-8 pt-6 border-t border-slate-100 flex justify-start">
+          <div className="mt-3 border-t border-slate-100 pt-4 flex justify-start">
             <button 
               onClick={prevStep}
               className="flex items-center gap-2 text-slate-500 font-semibold hover:text-primary-navy transition-colors"

@@ -1,124 +1,117 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  ClipboardList,
+  Search,
+  Lightbulb,
+  Handshake,
+  Scale,
+  Wrench,
+} from 'lucide-react';
+
+const steps = [
+  {
+    num: '01',
+    icon: ClipboardList,
+    title: 'Tell us about your property',
+    desc: 'We collect the basic information about your home, business or property.',
+  },
+  {
+    num: '02',
+    icon: Search,
+    title: 'We assess your needs',
+    desc: 'We look at your circumstances, energy usage and requirements.',
+  },
+  {
+    num: '03',
+    icon: Lightbulb,
+    title: 'We identify your options',
+    desc: 'We identify the energy solutions and funding opportunities that may be relevant.',
+  },
+  {
+    num: '04',
+    icon: Handshake,
+    title: 'We match you with trusted partners',
+    desc: 'Where appropriate, we connect you with suitable accredited installation partners.',
+  },
+  {
+    num: '05',
+    icon: Scale,
+    title: 'Compare your options',
+    desc: 'You can understand the proposed solution, costs and available options before deciding.',
+  },
+  {
+    num: '06',
+    icon: Wrench,
+    title: 'Get the work completed',
+    desc: 'Your chosen installation partner handles the installation while OES helps guide the process.',
+  },
+];
 
 export const HowItWorks: React.FC = () => {
-  const [activeStep, setActiveStep] = useState<number>(0);
-
-  const steps = [
-    {
-      num: '01',
-      title: 'Tell us about your property',
-      desc: 'We collect the basic information about your home, business or property.'
-    },
-    {
-      num: '02',
-      title: 'We assess your needs',
-      desc: 'We look at your circumstances, energy usage and requirements.'
-    },
-    {
-      num: '03',
-      title: 'We identify your options',
-      desc: 'We identify the energy solutions and funding opportunities that may be relevant.'
-    },
-    {
-      num: '04',
-      title: 'We match you with trusted partners',
-      desc: 'Where appropriate, we connect you with suitable accredited installation partners.'
-    },
-    {
-      num: '05',
-      title: 'Compare your options',
-      desc: 'You can understand the proposed solution, costs and available options before deciding.'
-    },
-    {
-      num: '06',
-      title: 'Get the work completed',
-      desc: 'Your chosen installation partner handles the installation while OES helps guide the process.'
-    }
-  ];
-
   return (
-    <section id="how-it-works" className="relative bg-bg-grey py-14 md:py-16 lg:py-20">
-      <div className="container max-w-4xl relative z-10">
-        <div className="mb-14 text-center">
-          <motion.h2 
-            className="mb-5 text-3xl font-bold tracking-tight text-primary-navy md:text-4xl lg:text-[3.1rem]"
-          >
-            How it works
-          </motion.h2>
-          <motion.p 
-            transition={{ delay: 0.1 }}
-            className="mx-auto max-w-2xl text-lg text-slate-600 mb-8"
-          >
-            We guide you through every step—from assessing your needs to finding the right trusted installation partner.
-          </motion.p>
-          <motion.a 
-            transition={{ delay: 0.2 }}
-            href="/eligibility"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald px-8 py-4 text-base font-semibold text-white shadow-soft transition-all hover:bg-emerald/90 hover:shadow-lg hover:shadow-emerald/20"
-          >
-            Check My Eligibility
-          </motion.a>
-        </div>
+    <section id="how-it-works" className="relative overflow-hidden bg-bg-grey py-14 md:py-16 lg:py-20">
+      {/* Ambient accents */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-8 h-80 w-80 rounded-full bg-emerald/5 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-primary-navy/5 blur-3xl" />
 
-        <div className="relative mx-auto w-full rounded-[2rem] border border-slate-200/80 bg-white/50 p-3 shadow-glass backdrop-blur-xl">
-          <div className="flex flex-col gap-2">
-            {steps.map((step, index) => {
-              const isActive = activeStep === index;
-              return (
-                <motion.div 
-                  key={index}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className={`group overflow-hidden rounded-[1.5rem] border transition-all duration-300 ${
-                    isActive 
-                      ? 'border-emerald/30 bg-white shadow-[0_20px_60px_-20px_rgba(26,174,99,0.15)]' 
-                      : 'border-slate-100 bg-white/80 hover:bg-white hover:border-slate-200'
-                  }`}
-                >
-                  <button
-                    onClick={() => setActiveStep(isActive ? -1 : index)}
-                    className="flex w-full items-center justify-between p-5 md:p-6 text-left outline-none"
-                  >
-                    <div className="flex items-center gap-4 md:gap-6">
-                      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-bold transition-colors duration-300 ${
-                        isActive ? 'bg-emerald text-white' : 'bg-slate-100 text-slate-500 group-hover:bg-emerald-light group-hover:text-emerald'
-                      }`}>
-                        {step.num}
-                      </div>
-                      <h3 className={`text-lg md:text-xl font-bold tracking-tight transition-colors duration-300 ${
-                        isActive ? 'text-primary-navy' : 'text-slate-600 group-hover:text-primary-navy'
-                      }`}>
-                        {step.title}
-                      </h3>
-                    </div>
-                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-300 ${
-                      isActive ? 'rotate-180 bg-emerald-light text-emerald' : 'bg-slate-50 text-slate-400 group-hover:bg-slate-100'
-                    }`}>
-                      <ChevronDown size={18} strokeWidth={isActive ? 2.5 : 2} />
-                    </div>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                      >
-                        <div className="px-5 pb-6 pt-0 md:px-6 md:pb-7 md:pl-[5.5rem]">
-                          <p className="text-[15px] leading-relaxed text-slate-600 md:text-base">
-                            {step.desc}
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
+      <div className="container relative z-10">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          {/* Intro */}
+          <div className="lg:sticky lg:top-28">
+            <span className="inline-flex items-center rounded-full border border-emerald/20 bg-emerald-light/60 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-emerald">
+              How it works
+            </span>
+            <h2 className="mt-5 text-3xl font-bold tracking-tight text-primary-navy md:text-4xl">
+              A clear path from enquiry to installation
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600 md:text-lg">
+              We guide you through every step—from assessing your needs to finding the right trusted installation partner.
+            </p>
+            <a
+              href="/eligibility"
+              className="mt-7 inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald px-7 py-3.5 text-base font-semibold text-white shadow-soft transition-all hover:bg-emerald/90 hover:shadow-lg hover:shadow-emerald/25"
+            >
+              Check My Eligibility
+              <ArrowRight size={18} />
+            </a>
           </div>
+
+          {/* Timeline */}
+          <ol className="relative">
+            <span
+              aria-hidden="true"
+              className="absolute bottom-4 left-6 top-4 w-px bg-gradient-to-b from-emerald/50 via-slate-200 to-transparent"
+            />
+
+            {steps.map((step, index) => (
+              <motion.li
+                key={step.num}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45, delay: index * 0.07 }}
+                className="group relative flex gap-5 pb-4 last:pb-0"
+              >
+                <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-emerald/25 bg-white text-sm font-bold text-emerald shadow-sm transition-colors duration-300 group-hover:border-emerald group-hover:bg-emerald group-hover:text-white">
+                  {step.num}
+                </div>
+
+                <div className="flex-1 rounded-2xl border border-slate-200/70 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-emerald/30 group-hover:shadow-[0_12px_28px_-16px_rgba(15,23,42,0.35)]">
+                  <div className="flex items-center gap-2.5">
+                    <step.icon size={18} className="shrink-0 text-emerald" />
+                    <h3 className="text-base font-bold tracking-tight text-primary-navy md:text-lg">
+                      {step.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 md:text-[15px]">
+                    {step.desc}
+                  </p>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
