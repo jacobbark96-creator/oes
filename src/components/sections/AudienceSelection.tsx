@@ -1,126 +1,160 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Building2, Home, Key, ArrowRight } from 'lucide-react';
+import { Building2, Home, Key, ArrowRight, PiggyBank } from 'lucide-react';
 
 type Audience = {
   id: string;
+  label: string;
   title: string;
-  icon: React.ComponentType<{ size?: number | string; className?: string }>;
+  icon: React.ComponentType<{ size?: number | string; className?: string; strokeWidth?: number }>;
   description: string;
   cta: string;
   link: string;
-  color: string;
-  iconColor: string;
-  iconBg: string;
-  accent: string;
-  button: string;
-  callout?: { title: string; cta: string; href: string };
+  image: string;
+  accentText: string;
+  accentBar: string;
+  callout?: { title: string; subtitle: string; href: string };
 };
+
+const cardImage = (prompt: string) =>
+  `https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=${encodeURIComponent(prompt)}&image_size=landscape_16_9`;
 
 const audiences: Audience[] = [
   {
     id: 'business',
-    title: 'I\'m a Business',
+    label: 'Business',
+    title: 'Commercial Energy & Sustainability',
     icon: Building2,
-    description: 'Commercial energy solutions, solar, battery storage, energy efficiency and funding.',
+    description:
+      'Energy procurement, solar installations, battery storage, energy efficiency and commercial funding.',
     cta: 'Explore Business Solutions',
     link: '/commercial-solar',
-    color: 'from-blue-50 to-blue-100/60',
-    iconColor: 'text-blue-600',
-    iconBg: 'bg-blue-100',
-    accent: 'from-blue-400 to-blue-600',
-    button: 'bg-blue-600 text-white hover:bg-blue-700'
+    image: cardImage(
+      'modern commercial glass office building exterior, corporate architecture, golden hour, professional photograph'
+    ),
+    accentText: 'text-blue-600',
+    accentBar: 'bg-blue-600'
   },
   {
     id: 'homeowner',
-    title: 'I\'m a Homeowner',
+    label: 'Homeowners',
+    title: 'Home Energy Improvements',
     icon: Home,
-    description: 'Solar, heating, insulation, energy efficiency and available funding.',
+    description:
+      'Solar, battery storage, heating, insulation and access to available grants and funding.',
     cta: 'Explore Home Solutions',
     link: '/#homeowners',
-    color: 'from-emerald-50 to-emerald-100/60',
-    iconColor: 'text-emerald',
-    iconBg: 'bg-emerald-light',
-    accent: 'from-emerald to-emerald-600',
-    button: 'bg-emerald text-white hover:bg-emerald-600',
+    image: cardImage(
+      'UK suburban house with solar panels on the roof, bright daylight, greenery, photorealistic'
+    ),
+    accentText: 'text-emerald',
+    accentBar: 'bg-emerald',
     callout: {
-      title: 'Do you have a mortgage with Lloyds, Halifax or Barclays?',
-      cta: 'Claim your up to £2,000 cashback. Find out how',
+      title: 'Claim up to £2,000 cashback',
+      subtitle: 'with select energy improvements',
       href: '/eligibility?utm_source=internal&utm_medium=website&utm_campaign=mortgage_cashback'
     }
   },
   {
     id: 'landlord',
-    title: 'I\'m a Landlord',
+    label: 'Landlords',
+    title: 'Property & Portfolio Solutions',
     icon: Key,
-    description: 'Energy improvements, retrofit, compliance, funding and installer support.',
+    description:
+      'Energy efficiency improvements, retrofit programmes, compliance, funding and installer support.',
     cta: 'Explore Landlord Solutions',
     link: '/#landlords',
-    color: 'from-orange-50 to-orange-100/60',
-    iconColor: 'text-orange-500',
-    iconBg: 'bg-orange-100',
-    accent: 'from-orange-400 to-orange-500',
-    button: 'bg-orange-500 text-white hover:bg-orange-600'
+    image: cardImage(
+      'row of traditional British red brick terraced houses, residential street, UK, photorealistic'
+    ),
+    accentText: 'text-orange-500',
+    accentBar: 'bg-orange-500'
   }
 ];
 
 export const AudienceSelection: React.FC = () => {
   return (
-    <section className="relative z-20 pt-12 pb-16">
+    <section id="who-we-help" className="relative bg-bg-grey py-14 md:py-16 lg:py-20">
       <div className="container">
-        {/* Changed from strict grid to a flex container that acts as a horizontal carousel on mobile and a grid on desktop */}
-        <div 
-          className="flex overflow-x-auto snap-x snap-mandatory gap-4 md:grid md:grid-cols-3 md:gap-6 py-4 -my-4 md:py-0 md:my-0 -mx-4 px-4 md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden" 
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          {audiences.map((audience, index) => (
-            <motion.div
-              key={audience.id}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`w-[85vw] sm:w-[320px] md:w-auto shrink-0 md:shrink snap-center snap-always group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/70 bg-gradient-to-br ${audience.color} p-7 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-20px_rgba(15,23,42,0.28)] transition-all duration-300 hover:-translate-y-1.5 hover:border-slate-300 hover:shadow-[0_1px_2px_rgba(15,23,42,0.05),0_28px_56px_-24px_rgba(15,23,42,0.4)]`}
-            >
-              {/* Colour accent strip */}
-              <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${audience.accent}`} />
-              {/* Soft corner glow */}
-              <span aria-hidden="true" className={`pointer-events-none absolute -right-14 -top-14 h-36 w-36 rounded-full ${audience.iconBg} opacity-40 blur-3xl transition-opacity duration-300 group-hover:opacity-70`} />
+        <div className="mb-10 max-w-3xl md:mb-12">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="h-0.5 w-8 rounded-full bg-emerald" />
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald">Who we help</span>
+          </div>
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-primary-navy md:text-4xl lg:text-[3rem]">
+            Energy solutions for every situation.
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-slate-600">
+            Whether you're managing a business, improving your home or overseeing a property portfolio, we make energy improvements simpler.
+          </p>
+        </div>
 
-              <div className="relative z-10 flex flex-col h-full">
-                <div className={`mb-5 flex h-14 w-14 items-center justify-center rounded-2xl ${audience.iconBg} ${audience.iconColor} ring-1 ring-inset ring-white/60 shadow-sm transition-transform duration-300 group-hover:scale-110`}>
-                  <audience.icon size={26} />
+        <div className="grid gap-6 md:grid-cols-3">
+          {audiences.map((audience, index) => (
+            <motion.article
+              key={audience.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_20px_45px_-25px_rgba(15,23,42,0.3)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(15,23,42,0.05),0_30px_60px_-28px_rgba(15,23,42,0.42)]"
+            >
+              {/* Photo */}
+              <div className="relative h-40 overflow-hidden md:h-44">
+                <img
+                  src={audience.image}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              {/* Body */}
+              <div className="relative flex flex-1 flex-col p-6 pl-7">
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 top-6 h-12 w-1 rounded-r-full ${audience.accentBar}`}
+                />
+
+                <div className="mb-3.5 flex items-center gap-2.5">
+                  <audience.icon size={22} strokeWidth={2} className={audience.accentText} />
+                  <span className={`text-xs font-bold uppercase tracking-[0.18em] ${audience.accentText}`}>
+                    {audience.label}
+                  </span>
                 </div>
-                
-                <h3 className="mb-2.5 text-xl font-bold tracking-tight text-primary-navy md:text-2xl">
+
+                <h3 className="text-xl font-bold leading-snug tracking-tight text-primary-navy md:text-[1.35rem]">
                   {audience.title}
                 </h3>
-                
-                <p className="mb-6 text-sm leading-relaxed text-slate-600 flex-grow">
-                  {audience.description}
-                </p>
+
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{audience.description}</p>
 
                 {audience.callout && (
                   <a
                     href={audience.callout.href}
-                    className="mb-4 block rounded-2xl border border-emerald/25 bg-white/80 p-4 text-[13px] leading-relaxed shadow-sm transition-colors hover:border-emerald hover:bg-white"
+                    className="mt-4 flex items-center gap-3 rounded-xl bg-emerald-light/70 p-3.5 transition-colors hover:bg-emerald-light"
                   >
-                    <span className="block font-semibold text-primary-navy">
-                      {audience.callout.title}
-                    </span>
-                    <span className="mt-1.5 inline-flex items-center gap-1 font-semibold text-emerald">
-                      {audience.callout.cta}
-                      <ArrowRight size={14} />
+                    <PiggyBank size={22} className="shrink-0 text-emerald" />
+                    <span className="text-[13px] leading-snug">
+                      <span className="block font-bold text-primary-navy">{audience.callout.title}</span>
+                      <span className="block text-slate-600">{audience.callout.subtitle}</span>
                     </span>
                   </a>
                 )}
-                
+
                 <a
                   href={audience.link}
-                  className={`mt-auto inline-flex items-center justify-between gap-2 rounded-xl px-5 py-3 text-sm font-bold shadow-sm transition-all duration-200 hover:shadow-md active:scale-[0.98] ${audience.button}`}
+                  className={`mt-auto flex items-center gap-2 pt-6 text-sm font-bold ${audience.accentText} transition-opacity hover:opacity-80`}
                 >
                   {audience.cta}
-                  <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                  />
                 </a>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
