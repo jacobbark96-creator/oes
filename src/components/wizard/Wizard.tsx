@@ -187,7 +187,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
     }`;
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative flex flex-col h-[460px]">
+    <div className={`w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative flex flex-col ${inline ? 'h-[420px]' : 'h-[460px]'}`}>
       <div className="flex flex-1 flex-col p-4 sm:p-5 md:p-8">
         {/* Announce step changes to assistive tech */}
         <p className="sr-only" aria-live="polite">
