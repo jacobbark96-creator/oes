@@ -155,7 +155,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   const [estLow, estHigh] = estimateAnnualSavings();
 
   return (
-    <div className="w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative min-h-[300px] md:min-h-[500px]">
+    <div className="w-full max-w-2xl mx-auto bg-white rounded-[1.5rem] md:rounded-3xl shadow-glass border border-slate-100 overflow-hidden relative min-h-[280px] md:min-h-[420px]">
       {/* Progress Bar */}
       {step <= totalSteps && (
         <div className="absolute top-0 left-0 w-full h-1.5 md:h-2 bg-slate-100">
@@ -168,7 +168,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
         </div>
       )}
 
-      <div className="p-4 sm:p-6 md:p-12">
+      <div className="p-4 sm:p-5 md:p-8">
         {step <= totalSteps && (
           <div className="mb-3 md:mb-8">
             <p className="text-[10px] md:text-sm font-bold text-emerald tracking-wider uppercase mb-1 md:mb-2">Step {step} of {totalSteps}</p>
@@ -185,22 +185,22 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl md:text-3xl font-bold text-primary-navy mb-3 md:mb-6 tracking-tight">What type of property is it?</h2>
+              <h2 className="text-lg md:text-2xl font-bold text-primary-navy mb-3 md:mb-6 tracking-tight">What type of property is it?</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-4">
                 {propertyTypes.map((type) => (
                   <button
                     key={type.id}
                     onClick={() => { updateForm('propertyType', type.id); nextStep(); }}
-                    className={`flex items-center gap-2 md:gap-4 p-3 md:p-5 rounded-2xl border-2 text-left transition-all duration-200 ${
+                    className={`flex items-center gap-2 md:gap-4 p-3 md:p-4 rounded-2xl border-2 text-left transition-all duration-200 ${
                       formData.propertyType === type.id 
                         ? 'border-emerald bg-emerald-light/30' 
                         : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50'
                     }`}
                   >
                     <div className={`p-2 md:p-3 rounded-xl ${formData.propertyType === type.id ? 'bg-emerald text-white' : 'bg-white text-slate-400 shadow-sm'}`}>
-                      <type.icon className="w-4 h-4 md:w-6 md:h-6" />
+                      <type.icon className="w-4 h-4 md:w-5 md:h-5" />
                     </div>
-                    <span className={`font-semibold text-sm md:text-lg ${formData.propertyType === type.id ? 'text-primary-navy' : 'text-slate-600'}`}>
+                    <span className={`font-semibold text-sm md:text-base ${formData.propertyType === type.id ? 'text-primary-navy' : 'text-slate-600'}`}>
                       {type.label}
                     </span>
                   </button>
@@ -218,22 +218,22 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl md:text-3xl font-bold text-primary-navy mb-3 md:mb-6 tracking-tight">What is your main heating source?</h2>
+              <h2 className="text-lg md:text-2xl font-bold text-primary-navy mb-3 md:mb-6 tracking-tight">What is your main heating source?</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-4">
                 {heatingTypes.map((type) => (
                   <button
                     key={type.id}
                     onClick={() => { updateForm('heatingSource', type.id); nextStep(); }}
-                    className={`flex items-center gap-2 md:gap-4 p-3 md:p-5 rounded-2xl border-2 text-left transition-all duration-200 ${
+                    className={`flex items-center gap-2 md:gap-4 p-3 md:p-4 rounded-2xl border-2 text-left transition-all duration-200 ${
                       formData.heatingSource === type.id 
                         ? 'border-emerald bg-emerald-light/30' 
                         : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50'
                     }`}
                   >
                     <div className={`p-2 md:p-3 rounded-xl ${formData.heatingSource === type.id ? 'bg-emerald text-white' : 'bg-white text-slate-400 shadow-sm'}`}>
-                      <type.icon className="w-4 h-4 md:w-6 md:h-6" />
+                      <type.icon className="w-4 h-4 md:w-5 md:h-5" />
                     </div>
-                    <span className={`font-semibold text-sm md:text-lg ${formData.heatingSource === type.id ? 'text-primary-navy' : 'text-slate-600'}`}>
+                    <span className={`font-semibold text-sm md:text-base ${formData.heatingSource === type.id ? 'text-primary-navy' : 'text-slate-600'}`}>
                       {type.label}
                     </span>
                   </button>
@@ -251,23 +251,23 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl md:text-3xl font-bold text-primary-navy mb-3 md:mb-6 tracking-tight">Do you own the property?</h2>
+              <h2 className="text-lg md:text-2xl font-bold text-primary-navy mb-3 md:mb-6 tracking-tight">Do you own the property?</h2>
               <div className="space-y-2 md:space-y-4">
                 {ownershipTypes.map((type) => (
                   <button
                     key={type.id}
                     onClick={() => { updateForm('ownership', type.id); nextStep(); }}
-                    className={`w-full flex items-center justify-between p-3 md:p-6 rounded-2xl border-2 text-left transition-all duration-200 ${
+                    className={`w-full flex items-center justify-between p-3 md:p-5 rounded-2xl border-2 text-left transition-all duration-200 ${
                       formData.ownership === type.id 
                         ? 'border-emerald bg-emerald-light/30' 
                         : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50'
                     }`}
                   >
-                    <span className={`font-semibold text-sm md:text-lg ${formData.ownership === type.id ? 'text-primary-navy' : 'text-slate-600'}`}>
+                    <span className={`font-semibold text-sm md:text-base ${formData.ownership === type.id ? 'text-primary-navy' : 'text-slate-600'}`}>
                       {type.label}
                     </span>
-                    <div className={`w-4 h-4 md:w-6 md:h-6 rounded-full border-2 flex items-center justify-center shrink-0 ml-4 ${formData.ownership === type.id ? 'border-emerald' : 'border-slate-300'}`}>
-                      {formData.ownership === type.id && <div className="w-2 h-2 md:w-3 md:h-3 bg-emerald rounded-full" />}
+                    <div className={`w-4 h-4 md:w-5 md:h-5 rounded-full border-2 flex items-center justify-center shrink-0 ml-4 ${formData.ownership === type.id ? 'border-emerald' : 'border-slate-300'}`}>
+                      {formData.ownership === type.id && <div className="w-2 h-2 md:w-2.5 md:h-2.5 bg-emerald rounded-full" />}
                     </div>
                   </button>
                 ))}
@@ -284,7 +284,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl md:text-3xl font-bold text-primary-navy mb-3 md:mb-6 tracking-tight">Do you currently have a mortgage with Halifax, Barclays or Lloyds?</h2>
+              <h2 className="text-lg md:text-2xl font-bold text-primary-navy mb-3 md:mb-6 tracking-tight">Do you currently have a mortgage with Halifax, Barclays or Lloyds?</h2>
               <div className="space-y-2 md:space-y-4">
                 {[
                   { id: 'yes', label: 'Yes' },
@@ -293,17 +293,17 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                   <button
                     key={type.id}
                     onClick={() => { updateForm('hasMortgage', type.label); nextStep(); }}
-                    className={`w-full flex items-center justify-between p-3 md:p-6 rounded-2xl border-2 text-left transition-all duration-200 ${
+                    className={`w-full flex items-center justify-between p-3 md:p-5 rounded-2xl border-2 text-left transition-all duration-200 ${
                       formData.hasMortgage === type.label 
                         ? 'border-emerald bg-emerald-light/30' 
                         : 'border-slate-100 hover:border-emerald/30 hover:bg-slate-50'
                     }`}
                   >
-                    <span className={`font-semibold text-sm md:text-lg ${formData.hasMortgage === type.label ? 'text-primary-navy' : 'text-slate-600'}`}>
+                    <span className={`font-semibold text-sm md:text-base ${formData.hasMortgage === type.label ? 'text-primary-navy' : 'text-slate-600'}`}>
                       {type.label}
                     </span>
-                    <div className={`w-4 h-4 md:w-6 md:h-6 rounded-full border-2 flex items-center justify-center shrink-0 ml-4 ${formData.hasMortgage === type.label ? 'border-emerald' : 'border-slate-300'}`}>
-                      {formData.hasMortgage === type.label && <div className="w-2 h-2 md:w-3 md:h-3 bg-emerald rounded-full" />}
+                    <div className={`w-4 h-4 md:w-5 md:h-5 rounded-full border-2 flex items-center justify-center shrink-0 ml-4 ${formData.hasMortgage === type.label ? 'border-emerald' : 'border-slate-300'}`}>
+                      {formData.hasMortgage === type.label && <div className="w-2 h-2 md:w-2.5 md:h-2.5 bg-emerald rounded-full" />}
                     </div>
                   </button>
                 ))}
@@ -320,7 +320,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
             >
-              <h2 className="text-xl md:text-3xl font-bold text-primary-navy mb-1 md:mb-2 tracking-tight">Your Details</h2>
+              <h2 className="text-lg md:text-2xl font-bold text-primary-navy mb-1 md:mb-2 tracking-tight">Your Details</h2>
               <p className="text-xs md:text-base text-slate-600 mb-4 md:mb-8 font-medium">Where should we send your eligibility results?</p>
               
               <form onSubmit={handleSubmit} className="space-y-3 md:space-y-5">
@@ -415,7 +415,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                   <button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full bg-emerald text-white py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg hover:bg-emerald-600 transition-all shadow-soft hover:shadow-lg hover:shadow-emerald/20 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-emerald text-white py-3 md:py-4 rounded-xl font-bold text-sm md:text-base hover:bg-emerald-600 transition-all shadow-soft hover:shadow-lg hover:shadow-emerald/20 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <><Loader2 className="animate-spin" size={20} /> Processing...</>
@@ -439,8 +439,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               <div className="w-14 h-14 md:w-20 md:h-20 bg-emerald-light rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
                 <CheckCircle2 className="w-8 h-8 md:w-10 md:h-10 text-emerald" />
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-primary-navy mb-2 md:mb-4 tracking-tight">Details Received!</h2>
-              <p className="text-sm md:text-lg text-slate-600 mb-6 font-medium max-w-md mx-auto">
+              <h2 className="text-xl md:text-2xl font-bold text-primary-navy mb-2 md:mb-4 tracking-tight">Details Received!</h2>
+              <p className="text-sm md:text-base text-slate-600 mb-6 font-medium max-w-md mx-auto">
                 Thank you, {formData.firstName}. Our funding specialists are reviewing your details and will be in touch shortly to confirm your eligibility.
               </p>
 

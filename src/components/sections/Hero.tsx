@@ -32,11 +32,11 @@ export const Hero: React.FC = () => {
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           {/* Left: message + calls to action */}
           <div className="max-w-2xl">
-            <h1 className="mb-5 text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white">
+            <h1 className="mb-5 text-[clamp(1.875rem,3.6vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
               Reduce your <span className="text-emerald">energy costs.</span> Without navigating it alone.
             </h1>
 
-            <p className="mb-8 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-[1.15rem]">
+            <p className="mb-8 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
               Open Energy Services independently assesses your energy needs, identifies the solutions that could work for you, and connects you with trusted accredited partners across the UK.
             </p>
 
