@@ -48,18 +48,12 @@ export const ServicesGrid: React.FC = () => {
       <div className="container relative z-10">
         <div className="mx-auto mb-14 max-w-3xl text-center">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="mb-5 text-3xl font-bold tracking-tight text-primary-navy md:text-4xl lg:text-[3.1rem]"
           >
             Our Solutions
           </motion.h2>
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             transition={{ delay: 0.2 }}
             className="text-lg text-slate-600"
           >
@@ -76,9 +70,6 @@ export const ServicesGrid: React.FC = () => {
               href={`/services/${service.id}`}
               key={index}
               id={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
               whileHover={{ y: -5 }}
               className="block group w-[85vw] sm:w-[320px] md:w-auto shrink-0 md:shrink snap-center snap-always"

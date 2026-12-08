@@ -28,9 +28,6 @@ export const Accreditations: React.FC = () => {
           {logos.map((logo, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               className="group flex h-[80px] w-[130px] md:h-[90px] md:w-[150px] items-center justify-center rounded-[1.6rem] border border-slate-200 bg-bg-grey px-4 py-3 transition-all duration-300 hover:border-emerald/30 hover:bg-white hover:shadow-[0_8px_30px_-12px_rgba(26,174,99,0.2)]"
             >

@@ -31,9 +31,6 @@ export const WhyOES: React.FC = () => {
       <div className="container relative z-10">
         <div className="flex flex-row items-stretch gap-6 md:gap-10 lg:gap-16">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="relative w-[30%] sm:w-[35%] lg:w-[30%] shrink-0"
           >
@@ -53,9 +50,6 @@ export const WhyOES: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="flex-1 w-full"
           >

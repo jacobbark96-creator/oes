@@ -43,26 +43,17 @@ export const HowItWorks: React.FC = () => {
       <div className="container max-w-4xl relative z-10">
         <div className="mb-14 text-center">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             className="mb-5 text-3xl font-bold tracking-tight text-primary-navy md:text-4xl lg:text-[3.1rem]"
           >
             How it works
           </motion.h2>
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="mx-auto max-w-2xl text-lg text-slate-600 mb-8"
           >
             We guide you through every step—from assessing your needs to finding the right trusted installation partner.
           </motion.p>
           <motion.a 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             transition={{ delay: 0.2 }}
             href="/eligibility"
             className="inline-flex items-center justify-center gap-2 rounded-2xl bg-primary-navy px-8 py-4 text-base font-semibold text-white shadow-soft transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-primary-navy/20"
@@ -78,9 +69,6 @@ export const HowItWorks: React.FC = () => {
               return (
                 <motion.div 
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
                   className={`group overflow-hidden rounded-[1.5rem] border transition-all duration-300 ${
                     isActive 

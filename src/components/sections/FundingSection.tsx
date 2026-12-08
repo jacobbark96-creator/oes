@@ -22,9 +22,6 @@ export const FundingSection: React.FC = () => {
     <section id="funding" className="bg-white py-[4.5rem] md:py-20 lg:py-24">
       <div className="container">
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           className="relative overflow-hidden rounded-[2.5rem] border border-emerald/20 bg-[linear-gradient(135deg,#0E2341_0%,#102C53_54%,#1AAE63_130%)] p-8 shadow-[0_30px_90px_-36px_rgba(14,35,65,0.42)] md:p-12 lg:p-14"
         >
           <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,rgba(255,255,255,0.08)_0%,transparent_70%)] translate-x-1/2 -translate-y-1/2" />

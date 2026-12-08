@@ -51,9 +51,6 @@ export const AudienceSelection: React.FC = () => {
             <motion.a
               key={audience.id}
               href={audience.link}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className={`w-[85vw] sm:w-[320px] md:w-auto shrink-0 md:shrink snap-center snap-always group relative overflow-hidden rounded-[2rem] border border-slate-200/60 bg-gradient-to-br ${audience.color} p-8 shadow-soft transition-all hover:-translate-y-1 hover:shadow-xl`}
             >

@@ -33,9 +33,6 @@ export const FAQ: React.FC = () => {
       <div className="container max-w-4xl">
         <div className="mb-14 text-center">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             className="mb-5 text-3xl font-bold tracking-tight text-primary-navy md:text-4xl lg:text-[3.05rem]"
           >
             Frequently asked questions
@@ -46,9 +43,6 @@ export const FAQ: React.FC = () => {
           {faqs.map((faq, index) => (
             <motion.div 
               key={index}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               className="overflow-hidden rounded-[1.6rem] border border-slate-200 bg-bg-grey"
             >

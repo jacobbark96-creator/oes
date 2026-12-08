@@ -61,9 +61,6 @@ export const UKCoverage: React.FC = () => {
         <div className="flex flex-row items-center gap-4 md:gap-10 lg:gap-16">
           
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             className="order-1 w-[55%] sm:w-[60%] lg:w-[65%]"
           >
             <p className="mb-2 md:mb-4 text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.22em] text-emerald">
@@ -87,9 +84,6 @@ export const UKCoverage: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="order-2 w-[45%] sm:w-[40%] lg:w-[35%] relative flex justify-end"
           >

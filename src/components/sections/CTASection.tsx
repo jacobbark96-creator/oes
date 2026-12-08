@@ -15,17 +15,11 @@ export const CTASection: React.FC = () => {
       <div className="container relative z-10">
         <div className="mx-auto max-w-4xl rounded-[2.5rem] border border-white/10 bg-white/[0.03] px-6 py-10 text-center shadow-[0_30px_90px_-40px_rgba(0,0,0,0.6)] backdrop-blur-sm md:px-10 md:py-12">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             className="mb-6 text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl lg:text-[3.6rem]"
           >
             Ready to improve your property's <span className="text-emerald">energy efficiency?</span>
           </motion.h2>
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="mx-auto mb-10 max-w-2xl text-lg text-slate-300 md:text-xl"
           >
@@ -33,9 +27,6 @@ export const CTASection: React.FC = () => {
           </motion.p>
           
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
             transition={{ delay: 0.2 }}
             className="flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
