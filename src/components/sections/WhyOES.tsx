@@ -29,12 +29,12 @@ export const WhyOES: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-bg-grey py-14 md:py-16 lg:py-20">
       <div className="container relative z-10">
-        <div className="flex flex-row items-stretch gap-6 md:gap-10 lg:gap-16">
+        <div className="flex flex-col gap-8 md:flex-row md:items-stretch md:gap-10 lg:gap-16">
           <motion.div
             transition={{ duration: 0.8 }}
-            className="relative w-[30%] sm:w-[35%] lg:w-[30%] shrink-0"
+            className="relative w-full shrink-0 md:w-[35%] lg:w-[30%]"
           >
-            <div className="relative h-full overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_30px_90px_-38px_rgba(14,35,65,0.3)]">
+            <div className="relative h-[clamp(11rem,54vw,14rem)] overflow-hidden rounded-2xl border border-white/70 shadow-[0_30px_90px_-38px_rgba(14,35,65,0.3)] md:h-full md:rounded-[2rem]">
               <img 
                 src="/homeimage.png" 
                 alt="Professional Energy Consultant" 
@@ -46,7 +46,7 @@ export const WhyOES: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-tr from-primary-navy/40 to-transparent" />
             </div>
             
-            <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-emerald/10 rounded-full blur-3xl -z-10" />
+            <div className="absolute -bottom-10 -left-10 hidden h-64 w-64 rounded-full bg-emerald/10 blur-3xl -z-10 md:block" />
           </motion.div>
 
           <motion.div
@@ -60,15 +60,15 @@ export const WhyOES: React.FC = () => {
               Why use OES?
             </h2>
 
-            <div className="flex flex-col gap-4 md:gap-5">
+            <div className="flex flex-col gap-3 md:gap-5">
               {benefits.map((benefit, index) => (
-                <div key={index} className="flex items-start gap-3 md:gap-4 rounded-[1.5rem] border border-white/80 bg-white/70 p-4 md:p-5 shadow-sm backdrop-blur-sm transition-all hover:bg-white">
-                  <div className="mt-1 flex h-6 w-6 md:h-8 md:w-8 flex-shrink-0 items-center justify-center rounded-full bg-emerald-light">
-                    <CheckCircle2 className="h-3 w-3 md:h-4 md:w-4 text-emerald" />
+                <div key={index} className="flex items-start gap-3 rounded-2xl border border-white/80 bg-white/70 p-4 shadow-sm backdrop-blur-sm transition-all hover:bg-white md:gap-4 md:rounded-[1.5rem] md:p-5">
+                  <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-emerald-light md:mt-1 md:h-8 md:w-8">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald md:h-4 md:w-4" />
                   </div>
                   <div>
-                    <h3 className="text-[15px] md:text-[17px] font-bold text-primary-navy mb-0.5 md:mb-1">{benefit.title}</h3>
-                    <p className="text-slate-600 text-[13px] md:text-[15px] leading-relaxed">{benefit.desc}</p>
+                    <h3 className="text-[15px] font-bold text-primary-navy md:mb-1 md:text-[17px]">{benefit.title}</h3>
+                    <p className="mt-0.5 text-slate-600 text-[13.5px] leading-relaxed md:mt-0 md:text-[15px]">{benefit.desc}</p>
                   </div>
                 </div>
               ))}

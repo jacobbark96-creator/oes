@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, TrendingDown, PoundSterling, Clock, BadgeCheck, Quote } from 'lucide-react';
 
 const stats = [
@@ -9,6 +9,24 @@ const stats = [
 ];
 
 export const Testimonials: React.FC = () => {
+  const [active, setActive] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const { icon: ActiveIcon, value: activeValue, label: activeLabel } = stats[active];
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduceMotion(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % stats.length), 3200);
+    return () => window.clearInterval(id);
+  }, [reduceMotion]);
+
   return (
     <section id="results" className="relative bg-white py-12 md:py-14 lg:py-16">
       <div className="container">
@@ -52,7 +70,7 @@ export const Testimonials: React.FC = () => {
                 just one week — with no cost to the business.
               </p>
 
-              <blockquote className="mt-5 rounded-2xl border-l-4 border-emerald bg-bg-grey p-4">
+              <blockquote className="mt-5 hidden rounded-2xl border-l-4 border-emerald bg-bg-grey p-4 md:block">
                 <Quote size={18} className="mb-2 text-emerald" />
                 <p className="text-sm italic leading-relaxed text-slate-700">
                   "We never charge a business to complete an assessment or a switch. Our main objective is to ensure
@@ -71,8 +89,8 @@ export const Testimonials: React.FC = () => {
             </div>
           </div>
 
-          {/* Stat strip */}
-          <div className="grid grid-cols-2 gap-px border-t border-slate-200 bg-slate-200 md:grid-cols-4">
+          {/* Stat strip — desktop and tablet keep the four-up grid */}
+          <div className="hidden grid-cols-4 gap-px border-t border-slate-200 bg-slate-200 md:grid">
             {stats.map(({ icon: Icon, value, label }) => (
               <div key={label} className="bg-white p-4 text-center md:p-6">
                 <Icon size={20} className="mx-auto mb-2 text-emerald" />
@@ -81,6 +99,46 @@ export const Testimonials: React.FC = () => {
               </div>
             ))}
           </div>
+
+          {/* Stat strip — mobile: one stat at a time, cross-fading */}
+          {reduceMotion ? (
+            <div className="grid grid-cols-2 gap-px border-t border-slate-200 bg-slate-200 md:hidden">
+              {stats.map(({ icon: Icon, value, label }) => (
+                <div key={label} className="bg-white p-4 text-center">
+                  <Icon size={20} className="mx-auto mb-2 text-emerald" />
+                  <p className="text-lg font-bold tracking-tight text-primary-navy">{value}</p>
+                  <p className="mt-1 text-xs font-medium text-slate-500">{label}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="border-t border-slate-200 bg-white md:hidden">
+              {/* Only the active stat is rendered (keyed so each change replays
+                  the fade-in) — a true cross-fade would keep two stats mounted
+                  at once and ghost through each other. */}
+              <div
+                key={active}
+                className="flex animate-[oes-fade-in_500ms_ease-out] flex-col items-center justify-center px-6 py-7 text-center"
+              >
+                <ActiveIcon size={20} className="mb-2 text-emerald" />
+                <p className="text-lg font-bold tracking-tight text-primary-navy">{activeValue}</p>
+                <p className="mt-1 text-xs font-medium text-slate-500">{activeLabel}</p>
+              </div>
+              <div className="flex items-center justify-center gap-1.5 pb-3.5">
+                {stats.map(({ label }, index) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-label={`Show stat: ${label}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      index === active ? 'w-5 bg-emerald' : 'w-1.5 bg-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

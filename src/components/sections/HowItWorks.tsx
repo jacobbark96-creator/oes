@@ -68,9 +68,9 @@ const PHOTO_MASK = `${PHOTO_MASK_X}, ${PHOTO_MASK_Y}`;
 
 export const HowItWorks: React.FC = () => {
   return (
-    <section id="how-it-works" className="relative overflow-hidden bg-bg-grey py-12 md:py-14 2xl:py-20">
+    <section id="how-it-works" className="relative overflow-hidden bg-bg-grey py-10 md:py-14 2xl:py-20">
       <div className="mx-auto w-full max-w-[1450px] px-6 sm:px-8 lg:px-12">
-        <div className="grid gap-10 md:gap-12 lg:grid-cols-[5fr_7fr] lg:gap-10 xl:gap-14">
+        <div className="grid gap-8 md:gap-12 lg:grid-cols-[5fr_7fr] lg:gap-10 xl:gap-14">
           {/* Left: narrative, trust and call to action */}
           <div className="flex flex-col">
             <div className="flex items-center gap-3">
@@ -133,35 +133,37 @@ export const HowItWorks: React.FC = () => {
           {/* Right: the six-step customer journey */}
           <ol className="relative">
             {steps.map((step, index) => (
-              <li key={step.num} className="relative py-1.5 2xl:py-2.5">
+              <li key={step.num} className="relative py-2.5 md:py-1.5 2xl:py-2.5">
                 {/* Connector segments run from each marker to the next, so the
                     line stays centred on the markers whatever the card heights. */}
                 {index > 0 && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-4 top-0 h-[calc(50%-1rem)] w-px -translate-x-1/2 bg-emerald/25 md:left-5 md:h-[calc(50%-1.25rem)]"
+                    className="absolute left-3.5 top-0 h-[calc(50%-0.875rem)] w-px -translate-x-1/2 bg-emerald/25 md:left-5 md:h-[calc(50%-1.25rem)]"
                   />
                 )}
                 {index < steps.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-4 h-[calc(50%-1rem)] w-px -translate-x-1/2 bg-emerald/25 md:left-5 md:h-[calc(50%-1.25rem)]"
+                    className="absolute bottom-0 left-3.5 h-[calc(50%-0.875rem)] w-px -translate-x-1/2 bg-emerald/25 md:left-5 md:h-[calc(50%-1.25rem)]"
                   />
                 )}
 
-                <span className="absolute left-4 top-1/2 z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-emerald text-[11px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(26,174,99,0.9)] md:left-5 md:h-10 md:w-10 md:text-[13px]">
+                <span className="absolute left-3.5 top-1/2 z-10 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-emerald text-[10px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(26,174,99,0.9)] md:left-5 md:h-10 md:w-10 md:text-[13px]">
                   {step.num}
                 </span>
 
-                <div className="ml-[3rem] flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald/30 hover:shadow-[0_16px_34px_-22px_rgba(15,23,42,0.4)] motion-reduce:hover:translate-y-0 md:ml-[3.75rem] md:gap-3.5 2xl:p-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-light md:h-9 md:w-9">
-                    <step.icon size={18} strokeWidth={1.9} className="text-emerald" />
+                {/* Mobile drops the card chrome for a lighter, shorter stepper;
+                    tablet and desktop keep the white cards. */}
+                <div className="ml-[2.25rem] flex items-start gap-2.5 md:ml-[3.75rem] md:gap-3.5 md:rounded-xl md:border md:border-slate-200 md:bg-white md:p-3.5 md:shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:transition-all md:duration-200 md:hover:-translate-y-0.5 md:hover:border-emerald/30 md:hover:shadow-[0_16px_34px_-22px_rgba(15,23,42,0.4)] md:motion-reduce:hover:translate-y-0 2xl:p-4">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-light md:h-9 md:w-9">
+                    <step.icon className="h-4 w-4 text-emerald md:h-[18px] md:w-[18px]" strokeWidth={1.9} />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-[14px] font-bold tracking-tight text-primary-navy md:text-[15px] 2xl:text-base">
+                    <h3 className="text-[14.5px] font-bold tracking-tight text-primary-navy md:text-[15px] 2xl:text-base">
                       {step.title}
                     </h3>
-                    <p className="mt-1 text-[13px] leading-relaxed text-slate-500 2xl:text-[15px]">
+                    <p className="mt-0.5 text-[13px] leading-relaxed text-slate-500 md:mt-1 2xl:text-[15px]">
                       {step.desc}
                     </p>
                   </div>

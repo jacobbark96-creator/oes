@@ -80,7 +80,8 @@ export const AudienceSelection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        {/* Mobile: swipeable snap carousel. Tablet/desktop: the original grid. */}
+        <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-6 px-6 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 md:snap-none">
           {audiences.map((audience, index) => (
             <motion.article
               key={audience.id}
@@ -88,7 +89,7 @@ export const AudienceSelection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_20px_45px_-25px_rgba(15,23,42,0.3)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(15,23,42,0.05),0_30px_60px_-28px_rgba(15,23,42,0.42)]"
+              className="group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_20px_45px_-25px_rgba(15,23,42,0.3)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(15,23,42,0.05),0_30px_60px_-28px_rgba(15,23,42,0.42)] md:w-auto md:shrink"
             >
               {/* Photo */}
               <div className="relative h-32 overflow-hidden md:h-36">
