@@ -159,7 +159,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   // Option cards: white, hairline border and a modest radius. Selection simply
   // switches the border/icon to the brand green rather than adding chrome.
   const optionCard = (selected: boolean) =>
-    `group/opt flex items-center gap-2.5 rounded-lg border bg-white px-3 py-3 text-left transition-colors duration-150 sm:gap-3 sm:px-4 sm:py-3.5 ${
+    `group/opt flex min-h-[2.75rem] items-center gap-2.5 rounded-lg border bg-white px-3 py-3.5 text-left transition-colors duration-150 sm:gap-3 sm:px-4 sm:py-3.5 ${
       selected
         ? 'border-emerald bg-emerald-light'
         : 'border-slate-200 shadow-[0_1px_2px_rgba(14,35,65,0.04)] hover:border-emerald/50 hover:bg-slate-50'
@@ -179,7 +179,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
     }`;
 
   const optionLabel = (selected: boolean) =>
-    `min-w-0 flex-1 text-[13px] font-semibold tracking-tight transition-colors sm:text-[15px] ${
+    `min-w-0 flex-1 text-[14px] font-semibold tracking-tight transition-colors sm:text-[15px] ${
       selected ? 'text-primary-navy' : 'text-slate-600 group-hover/opt:text-primary-navy'
     }`;
 
@@ -188,7 +188,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   return (
     <div
       className={`relative mx-auto flex w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_40px_90px_-45px_rgba(14,35,65,0.5)] ${
-        inline ? 'h-[430px]' : 'h-[470px]'
+        inline ? 'md:h-[430px]' : 'md:h-[470px]'
       }`}
     >
       <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-7">
@@ -233,7 +233,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
           </div>
         )}
 
-        <div className="min-h-0 flex-1 overflow-y-auto pr-0.5">
+        <div className="min-h-0 flex-1 pr-0.5 md:overflow-y-auto">
           {/* STEP 1: Property Type */}
           {step === 1 && (
             <div>
@@ -340,8 +340,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
           {/* STEP 5: Contact Details */}
           {step === 5 && (
             <div>
-              <h2 className="mb-1 text-xl font-bold tracking-tight text-primary-navy md:text-[1.55rem]">Your Details</h2>
-              <p className="mb-4 text-[13px] font-medium text-slate-500 sm:text-sm">Where should we send your eligibility results? We'll never share your details.</p>
+              <h2 className="mb-1 hidden text-xl font-bold tracking-tight text-primary-navy md:block md:text-[1.55rem]">Your Details</h2>
+              <p className="mb-5 text-[14px] font-medium text-slate-500 sm:text-sm">Where should we send your eligibility results? We'll never share your details.</p>
 
               <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="contents">
@@ -354,9 +354,11 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                       <input
                         type="text"
                         required
+                        autoComplete="given-name"
+                        autoCapitalize="words"
                         value={formData.firstName}
                         onChange={(e) => updateForm('firstName', e.target.value)}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-medium text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-3 md:py-2.5 text-sm font-medium text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
                         placeholder="John"
                       />
                     </div>
@@ -370,9 +372,11 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                       <input
                         type="text"
                         required
+                        autoComplete="family-name"
+                        autoCapitalize="words"
                         value={formData.lastName}
                         onChange={(e) => updateForm('lastName', e.target.value)}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-medium text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-3 md:py-2.5 text-sm font-medium text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
                         placeholder="Doe"
                       />
                     </div>
@@ -388,9 +392,11 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                     <input
                       type="email"
                       required
+                      autoComplete="email"
+                      inputMode="email"
                       value={formData.email}
                       onChange={(e) => updateForm('email', e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-medium text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
+                      className="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-3 md:py-2.5 text-sm font-medium text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
                       placeholder="john@example.com"
                     />
                   </div>
@@ -406,9 +412,11 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                       <input
                         type="tel"
                         required
+                        autoComplete="tel"
+                        inputMode="tel"
                         value={formData.phone}
                         onChange={(e) => updateForm('phone', e.target.value)}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-medium text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-3 md:py-2.5 text-sm font-medium text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
                         placeholder="07700 900000"
                       />
                     </div>
@@ -422,9 +430,11 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                       <input
                         type="text"
                         required
+                        autoComplete="postal-code"
+                        autoCapitalize="characters"
                         value={formData.postcode}
                         onChange={(e) => updateForm('postcode', e.target.value)}
-                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-medium uppercase text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
+                        className="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-3 md:py-2.5 text-sm font-medium uppercase text-primary-navy outline-none transition-all focus:border-emerald focus:bg-white focus:ring-2 focus:ring-emerald/20"
                         placeholder="M2 3DE"
                       />
                     </div>
@@ -435,7 +445,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald py-3 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(26,174,99,0.65)] transition-all hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-70"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald py-3.5 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(26,174,99,0.65)] transition-all hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-70 md:py-3"
                   >
                     {isSubmitting ? (
                       <><Loader2 className="animate-spin" size={20} /> Processing...</>
@@ -492,7 +502,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             {step > 1 ? (
               <button
                 onClick={prevStep}
-                className="-ml-1.5 flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[13px] font-semibold text-slate-500 transition-colors hover:text-primary-navy"
+                className="-ml-1.5 flex items-center gap-1.5 rounded-md px-2 py-2 text-[13px] font-semibold text-slate-500 transition-colors hover:text-primary-navy md:px-1.5 md:py-1"
               >
                 <ArrowLeft size={14} /> Back
               </button>

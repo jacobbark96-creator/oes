@@ -11,6 +11,22 @@ const trustPoints = [
 export const Hero: React.FC = () => {
   return (
     <section className="relative isolate w-full overflow-hidden bg-white">
+      {/* Mobile hero photography: the same rooftop solar shot as the desktop
+          background, as a full-bleed band sitting under the navbar with its
+          bottom edge faded into the page instead of a sideways fade. */}
+      <div className="relative w-full pt-16 md:hidden">
+        <div className="relative h-[clamp(12rem,58vw,15rem)] w-full">
+          <img
+            src="/hero-solar.png"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            className="h-full w-full object-cover object-[50%_42%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent from-40% via-white/45 via-75% to-white" />
+        </div>
+      </div>
+
       {/* Residential solar photography, confined to the right and faded out
           towards the copy on the left. */}
       <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[62%] lg:block">
@@ -24,7 +40,7 @@ export const Hero: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-white from-0% via-white/60 via-[10%] to-white/0 to-[38%]" />
       </div>
 
-      <div className="container relative pb-14 pt-28 md:pb-16 md:pt-32 lg:pb-24 lg:pt-40">
+      <div className="container relative pb-14 pt-6 md:pb-16 md:pt-32 lg:pb-24 lg:pt-40">
         <div className="grid items-stretch gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
           {/* Left: message + proof */}
           <div className="flex min-w-0 flex-col justify-center">
@@ -75,8 +91,8 @@ export const Hero: React.FC = () => {
               />
             </a>
 
-            {/* Trust points */}
-            <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            {/* Trust points — kept off the mobile layout to shorten the hero */}
+            <ul className="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-4 md:flex">
               {trustPoints.map(({ icon: Icon, title, subtitle }, index) => (
                 <li
                   key={title}
