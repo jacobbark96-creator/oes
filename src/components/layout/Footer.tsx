@@ -33,8 +33,8 @@ export const Footer: React.FC = () => {
               <h3 className="text-[11px] md:text-xs font-bold mb-4 md:mb-5 tracking-widest uppercase text-slate-400">Quick Links</h3>
               <ul className="space-y-3 md:space-y-3.5 text-[14px] md:text-[15px] text-slate-300 font-medium">
                 <li><a href="/commercial-solar" className="hover:text-emerald transition-colors">For Businesses</a></li>
-                <li><a href="/#homeowners" className="hover:text-emerald transition-colors">For Homeowners</a></li>
-                <li><a href="/#landlords" className="hover:text-emerald transition-colors">For Landlords</a></li>
+                <li><a href="/homeowners" className="hover:text-emerald transition-colors">For Homeowners</a></li>
+                <li><a href="/landlords" className="hover:text-emerald transition-colors">For Landlords</a></li>
                 <li><a href="/funding" className="hover:text-emerald transition-colors">Funding Options</a></li>
                 <li><a href="/areas-we-cover" className="hover:text-emerald transition-colors">Areas We Cover</a></li>
                 <li><a href="/blog" className="hover:text-emerald transition-colors">Energy Insights</a></li>

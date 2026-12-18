@@ -38,7 +38,7 @@ const audiences: Audience[] = [
     description:
       'Solar, battery storage, heating, insulation and access to available grants and funding.',
     cta: 'Explore Home Solutions',
-    link: '/#homeowners',
+    link: '/homeowners',
     image: '/audiences/homeowners.jpg',
     accentText: 'text-emerald',
     accentBar: 'bg-emerald',
@@ -56,7 +56,7 @@ const audiences: Audience[] = [
     description:
       'Energy efficiency improvements, retrofit programmes, compliance, funding and installer support.',
     cta: 'Explore Landlord Solutions',
-    link: '/#landlords',
+    link: '/landlords',
     image: '/audiences/landlords.jpg',
     accentText: 'text-orange-500',
     accentBar: 'bg-orange-500'

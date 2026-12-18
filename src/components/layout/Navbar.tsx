@@ -22,13 +22,13 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'Business', href: '/commercial-solar' },
-    { name: 'Homeowners', href: '/#homeowners' },
-    { name: 'Landlords', href: '/#landlords' },
+    { name: 'Homeowners', href: '/homeowners' },
+    { name: 'Landlords', href: '/landlords' },
     { name: 'About', href: '/about' },
   ];
 
   const isActive = (href: string) => {
-    // In-page anchors (e.g. /#homeowners) are not top-level pages, so they
+    // In-page anchors (e.g. /#section) are not top-level pages, so they
     // should never be highlighted as the current section.
     if (href.includes('#')) return false;
     if (href === '/') return pathname === '/';
