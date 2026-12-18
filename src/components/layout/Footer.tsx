@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -66,18 +66,10 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-start gap-3">
                 <div className="p-1.5 bg-primary-dark rounded-lg flex-shrink-0">
-                  <Phone size={16} className="text-emerald" />
-                </div>
-                <a href="tel:+441615245535" className="hover:text-emerald transition-colors pt-1">
-                  +44 161 524 5535
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="p-1.5 bg-primary-dark rounded-lg flex-shrink-0">
                   <MapPin size={16} className="text-emerald" />
                 </div>
                 <span className="pt-1 leading-relaxed">
-                  1 St Peter's Square,<br />Manchester, M2 3DE
+                  66 Paul St,<br />London, EC2N 4NA
                 </span>
               </li>
             </ul>
