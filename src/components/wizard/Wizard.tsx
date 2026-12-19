@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, Building2, Building, Home as BungalowIcon, Store, Warehouse, Factory, Utensils, Flame, Zap, Droplet, Settings, CheckCircle2, Check, ArrowRight, ArrowLeft, Loader2, User, Mail, Phone, MapPin, PoundSterling, Info, Upload, FileText, ExternalLink } from 'lucide-react';
+import { Home, Building2, Building, Home as BungalowIcon, Store, Warehouse, Factory, Utensils, CheckCircle2, Check, ArrowRight, ArrowLeft, Loader2, User, Mail, Phone, MapPin, PoundSterling, Info, Upload, FileText, ExternalLink } from 'lucide-react';
 import { sendLeadToSheet } from '../../lib/leadSheet';
 
 interface WizardProps {
@@ -10,11 +10,11 @@ interface WizardProps {
   inline?: boolean;
 }
 
-const stepLabels = ['Type', 'Bill', 'Property', 'Heating', 'Ownership', 'Mortgage', 'Your details'];
+const stepLabels = ['Type', 'Bill', 'Property', 'Ownership', 'Mortgage', 'Your details'];
 
 // The final "your details" step; the bill-upload shortcut jumps straight here.
-const DETAILS_STEP = 7;
-const TOTAL_STEPS = 7;
+const DETAILS_STEP = 6;
+const TOTAL_STEPS = 6;
 
 // Common UK suppliers. We can't pull readings without a supplier OAuth
 // partnership, so each button opens the supplier's own login in a new tab and
@@ -39,7 +39,6 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   const [formData, setFormData] = useState({
     propertyCategory: '',
     propertyType: '',
-    heatingSource: '',
     ownership: '',
     hasMortgage: '',
     firstName: '',
@@ -72,17 +71,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
       flat: [160, 300],
       bungalow: [280, 460],
     };
-    const heatingMultiplier: Record<string, number> = {
-      gas: 1,
-      electric: 1.25,
-      oil: 1.15,
-      'heat-pump': 0.7,
-      other: 0.9,
-    };
-    const [low, high] = baseByProperty[formData.propertyType] ?? [240, 420];
-    const multiplier = heatingMultiplier[formData.heatingSource] ?? 1;
-    const round = (n: number) => Math.round((n * multiplier) / 10) * 10;
-    return [round(low), round(high)];
+    return baseByProperty[formData.propertyType] ?? [240, 420];
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -101,7 +90,6 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
       formPayload.append('Postcode', formData.postcode);
       formPayload.append('Property Category', formData.propertyCategory);
       formPayload.append('Property Type', formData.propertyType);
-      formPayload.append('Heating Source', formData.heatingSource);
       formPayload.append('Ownership', formData.ownership);
       formPayload.append('Has Halifax/Barclays/Lloyds Mortgage', formData.hasMortgage);
       formPayload.append('Bill Uploaded', billFile ? `${billFile.name} (attached separately)` : 'No');
@@ -128,7 +116,6 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
         postcode: formData.postcode,
         propertyCategory: formData.propertyCategory,
         propertyType: formData.propertyType,
-        heatingSource: formData.heatingSource,
         ownership: formData.ownership,
         hasMortgage: formData.hasMortgage,
         source: 'Website - Eligibility',
@@ -171,14 +158,6 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
     { id: 'other', label: 'Other', icon: CheckCircle2 },
   ];
 
-  const heatingTypes = [
-    { id: 'gas', label: 'Gas Boiler', icon: Flame },
-    { id: 'electric', label: 'Electric', icon: Zap },
-    { id: 'oil', label: 'Oil / LPG', icon: Droplet },
-    { id: 'heat-pump', label: 'Heat Pump', icon: Settings },
-    { id: 'other', label: 'Other', icon: CheckCircle2 },
-  ];
-
   const ownershipTypes = [
     { id: 'homeowner', label: 'Homeowner (Live here)' },
     { id: 'landlord', label: 'Landlord (Rent it out)' },
@@ -187,9 +166,9 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
 
   const totalSteps = TOTAL_STEPS;
   const [estLow, estHigh] = estimateAnnualSavings();
-  // Enough answers to show a live estimate once the property and heating
-  // questions are behind us (skipped for bill-upload visitors).
-  const showEstimate = step >= 5 && step <= totalSteps && !!formData.propertyType;
+  // Enough answers to show a live estimate once the property type is known
+  // (skipped for bill-upload visitors).
+  const showEstimate = step >= 4 && step <= totalSteps && !!formData.propertyType;
 
   // Option cards: white, hairline border and a modest radius. Selection simply
   // switches the border/icon to the brand green rather than adding chrome.
@@ -431,30 +410,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 4: Heating Source */}
+          {/* STEP 4: Ownership */}
           {step === 4 && (
-            <div>
-              <h2 className={questionClass}>What is your main heating source?</h2>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                {heatingTypes.map((type) => {
-                  const selected = formData.heatingSource === type.id;
-                  return (
-                    <button
-                      key={type.id}
-                      onClick={() => { updateForm('heatingSource', type.id); nextStep(); }}
-                      className={optionCard(selected)}
-                    >
-                      <type.icon className={`h-[22px] w-[22px] ${optionIcon(selected)}`} strokeWidth={1.75} />
-                      <span className={optionLabel(selected)}>{type.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* STEP 5: Ownership */}
-          {step === 5 && (
             <div>
               <h2 className={questionClass}>Do you own the property?</h2>
               <div className="space-y-2 md:space-y-3">
@@ -481,8 +438,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 6: Mortgage Question */}
-          {step === 6 && (
+          {/* STEP 5: Mortgage Question */}
+          {step === 5 && (
             <div>
               <h2 className={questionClass}>Do you currently have a mortgage with Halifax, Barclays or Lloyds?</h2>
               <div className="space-y-2 md:space-y-3">
@@ -512,8 +469,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 7: Contact Details */}
-          {step === 7 && (
+          {/* STEP 6: Contact Details */}
+          {step === 6 && (
             <div>
               <h2 className="mb-1 hidden text-xl font-bold tracking-tight text-primary-navy md:block md:text-[1.55rem]">Your Details</h2>
               <p className="mb-5 text-[14px] font-medium text-slate-500 sm:text-sm">Where should we send your eligibility results? We'll never share your details.</p>
@@ -633,8 +590,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 8: Success */}
-          {step === 8 && (
+          {/* STEP 7: Success */}
+          {step === 7 && (
             <div className="py-1 text-center md:py-2">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-light md:mb-4 md:h-16 md:w-16">
                 <CheckCircle2 className="h-7 w-7 text-emerald md:h-9 md:w-9" />

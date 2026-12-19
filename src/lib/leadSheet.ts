@@ -32,7 +32,6 @@ export type LeadPayload = {
   // website leads and forwarded on to the CRM.
   propertyType?: string;
   propertyCategory?: string;
-  heatingSource?: string;
   ownership?: string;
   hasMortgage?: string;
   contactTime?: string;
