@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, Building2, Building, Home as BungalowIcon, Flame, Zap, Droplet, Settings, CheckCircle2, Check, ArrowRight, ArrowLeft, Loader2, User, Mail, Phone, MapPin, PoundSterling, Info, Upload, FileText, ExternalLink } from 'lucide-react';
+import { Home, Building2, Building, Home as BungalowIcon, Store, Warehouse, Factory, Utensils, Flame, Zap, Droplet, Settings, CheckCircle2, Check, ArrowRight, ArrowLeft, Loader2, User, Mail, Phone, MapPin, PoundSterling, Info, Upload, FileText, ExternalLink } from 'lucide-react';
 import { sendLeadToSheet } from '../../lib/leadSheet';
 
 interface WizardProps {
@@ -161,6 +161,16 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
     { id: 'bungalow', label: 'Bungalow', icon: BungalowIcon },
   ];
 
+  // Commercial premises, so step 3 always matches the category from step 1.
+  const commercialPropertyTypes = [
+    { id: 'office', label: 'Office', icon: Building2 },
+    { id: 'retail', label: 'Retail / Shop', icon: Store },
+    { id: 'warehouse', label: 'Warehouse', icon: Warehouse },
+    { id: 'industrial', label: 'Industrial', icon: Factory },
+    { id: 'hospitality', label: 'Hospitality', icon: Utensils },
+    { id: 'other', label: 'Other', icon: CheckCircle2 },
+  ];
+
   const heatingTypes = [
     { id: 'gas', label: 'Gas Boiler', icon: Flame },
     { id: 'electric', label: 'Electric', icon: Zap },
@@ -281,7 +291,12 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                   return (
                     <button
                       key={type.id}
-                      onClick={() => { updateForm('propertyCategory', type.id); nextStep(); }}
+                      onClick={() => {
+                        // Switching category invalidates any property type already chosen.
+                        updateForm('propertyType', '');
+                        updateForm('propertyCategory', type.id);
+                        nextStep();
+                      }}
                       className={optionCard(selected)}
                     >
                       <type.icon className={`h-[22px] w-[22px] ${optionIcon(selected)}`} strokeWidth={1.75} />
@@ -395,9 +410,11 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
           {/* STEP 3: Property Type */}
           {step === 3 && (
             <div>
-              <h2 className={questionClass}>What type of property is it?</h2>
+              <h2 className={questionClass}>
+                {formData.propertyCategory === 'commercial' ? 'What type of premises is it?' : 'What type of property is it?'}
+              </h2>
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-                {propertyTypes.map((type) => {
+                {(formData.propertyCategory === 'commercial' ? commercialPropertyTypes : propertyTypes).map((type) => {
                   const selected = formData.propertyType === type.id;
                   return (
                     <button
