@@ -65,13 +65,23 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   // Illustrative annual saving range, derived from the answers given so far.
   const estimateAnnualSavings = (): [number, number] => {
     const baseByProperty: Record<string, [number, number]> = {
+      // Residential
       detached: [380, 620],
       'semi-detached': [300, 500],
       terraced: [240, 420],
       flat: [160, 300],
       bungalow: [280, 460],
+      // Commercial premises
+      office: [900, 1500],
+      retail: [1200, 2000],
+      warehouse: [1800, 3200],
+      industrial: [2500, 4500],
+      hospitality: [1600, 2800],
+      other: [800, 1400],
     };
-    return baseByProperty[formData.propertyType] ?? [240, 420];
+    const fallback: [number, number] =
+      formData.propertyCategory === 'commercial' ? [900, 2000] : [240, 420];
+    return baseByProperty[formData.propertyType] ?? fallback;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
