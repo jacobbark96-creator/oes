@@ -17,17 +17,18 @@ const DETAILS_STEP = 6;
 const TOTAL_STEPS = 6;
 
 // Common UK suppliers. We can't pull readings without a supplier OAuth
-// partnership, so each button opens the supplier's own login in a new tab and
-// the visitor returns here to carry on.
+// partnership, so each button opens the supplier's own sign-in page in a new
+// tab and the visitor returns here to carry on. `domain` also drives the small
+// logo shown on each button.
 const energySuppliers = [
-  { name: 'British Gas', url: 'https://www.britishgas.co.uk' },
-  { name: 'Octopus Energy', url: 'https://octopus.energy' },
-  { name: 'EDF Energy', url: 'https://www.edfenergy.com' },
-  { name: 'E.ON Next', url: 'https://www.eonnext.com' },
-  { name: 'OVO Energy', url: 'https://www.ovoenergy.com' },
-  { name: 'ScottishPower', url: 'https://www.scottishpower.co.uk' },
-  { name: 'Utilita', url: 'https://www.utilita.co.uk' },
-  { name: 'So Energy', url: 'https://so.energy' },
+  { name: 'British Gas', domain: 'britishgas.co.uk', url: 'https://www.britishgas.co.uk/identity/' },
+  { name: 'Octopus Energy', domain: 'octopus.energy', url: 'https://octopus.energy/login/' },
+  { name: 'EDF Energy', domain: 'edfenergy.com', url: 'https://my.edfenergy.com/user/login' },
+  { name: 'E.ON Next', domain: 'eonnext.com', url: 'https://www.eonnext.com/login' },
+  { name: 'OVO Energy', domain: 'ovoenergy.com', url: 'https://my.ovoenergy.com/login' },
+  { name: 'ScottishPower', domain: 'scottishpower.co.uk', url: 'https://www.scottishpower.co.uk/login' },
+  { name: 'Utilita', domain: 'utilita.co.uk', url: 'https://my.utilita.co.uk/login' },
+  { name: 'So Energy', domain: 'so.energy', url: 'https://www.so.energy/myaccount/login' },
 ];
 
 export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
@@ -373,9 +374,16 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
                         href={supplier.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-1 rounded-md border border-slate-200 bg-white px-2 py-2 text-[12px] font-semibold text-slate-600 transition-colors hover:border-emerald/50 hover:text-primary-navy"
+                        className="flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-2 text-[12px] font-semibold text-slate-600 transition-colors hover:border-emerald/50 hover:text-primary-navy"
                       >
-                        <span className="min-w-0 truncate">{supplier.name}</span>
+                        <img
+                          src={`https://www.google.com/s2/favicons?domain=${supplier.domain}&sz=64`}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="h-4 w-4 shrink-0 rounded-sm object-contain"
+                        />
+                        <span className="min-w-0 flex-1 truncate">{supplier.name}</span>
                         <ExternalLink size={13} className="shrink-0 text-slate-400" />
                       </a>
                     ))}
