@@ -34,6 +34,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [billFile, setBillFile] = useState<File | null>(null);
+  const [showSuppliers, setShowSuppliers] = useState(false);
 
   const [formData, setFormData] = useState({
     propertyCategory: '',
@@ -207,6 +208,15 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
       selected ? 'text-primary-navy' : 'text-slate-600 group-hover/opt:text-primary-navy'
     }`;
 
+  // Compact tiles on the bill step: icon above the label on narrow screens,
+  // side by side once there's room.
+  const billTile = (selected: boolean) =>
+    `group/opt flex flex-col items-start gap-2 rounded-lg border bg-white p-3 text-left transition-colors duration-150 sm:flex-row sm:items-center sm:gap-2.5 ${
+      selected
+        ? 'border-emerald bg-emerald-light'
+        : 'border-slate-200 shadow-[0_1px_2px_rgba(14,35,65,0.04)] hover:border-emerald/50 hover:bg-slate-50'
+    }`;
+
   const questionClass = 'mb-4 text-xl font-bold tracking-tight text-primary-navy md:mb-5 md:text-[1.55rem]';
 
   return (
@@ -215,7 +225,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
         inline ? 'md:h-[430px]' : 'md:h-[470px]'
       }`}
     >
-      <div className="flex flex-1 flex-col p-5 sm:p-6 md:p-7">
+      <div className="flex min-h-0 flex-1 flex-col p-5 sm:p-6 md:p-7">
         {/* Announce step changes to assistive tech */}
         <p className="sr-only" aria-live="polite">
           Step {step} of {totalSteps}: {step <= totalSteps ? stepLabels[step - 1] : 'Complete'}
@@ -257,7 +267,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
           </div>
         )}
 
-        <div className="min-h-0 flex-1 pr-0.5 md:overflow-y-auto">
+        <div className="min-h-0 flex-1 pr-0.5 md:flex md:flex-col md:overflow-y-auto">
           {/* STEP 1: Commercial or residential */}
           {step === 1 && (
             <div>
@@ -285,53 +295,92 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
 
           {/* STEP 2: Bill upload shortcut */}
           {step === 2 && (
-            <div className="space-y-3.5">
+            <div className="space-y-3.5 md:my-auto">
               <h2 className="text-lg font-bold leading-snug tracking-tight text-primary-navy md:text-xl">
                 Skip all of the questions, upload a bill to go straight to your results
               </h2>
 
-              <label
-                className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-5 text-center transition-colors ${
-                  billFile
-                    ? 'border-emerald bg-emerald-light/60'
-                    : 'border-slate-300 bg-slate-50 hover:border-emerald/60'
-                }`}
-              >
-                <input
-                  type="file"
-                  accept=".pdf,image/*"
-                  className="sr-only"
-                  onChange={(e) => setBillFile(e.target.files?.[0] ?? null)}
-                />
-                {billFile ? (
-                  <>
-                    <FileText className="h-7 w-7 text-emerald" strokeWidth={1.75} />
-                    <span className="max-w-full truncate text-sm font-semibold text-primary-navy">{billFile.name}</span>
-                    <span className="text-xs text-slate-500">Tap to choose a different bill</span>
-                  </>
-                ) : (
-                  <>
-                    <Upload className="h-7 w-7 text-slate-400" strokeWidth={1.75} />
-                    <span className="text-sm font-semibold text-primary-navy">Upload your latest energy bill</span>
-                    <span className="text-xs text-slate-500">PDF or photo — it only takes seconds</span>
-                  </>
-                )}
-              </label>
+              {/* Two routes in: attach a bill, or pick a supplier to log in to */}
+              {!showSuppliers ? (
+                <>
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className={`${billTile(!!billFile)} cursor-pointer`}>
+                      <input
+                        type="file"
+                        accept=".pdf,image/*"
+                        className="sr-only"
+                        onChange={(e) => setBillFile(e.target.files?.[0] ?? null)}
+                      />
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                          billFile ? 'bg-emerald text-white' : 'bg-emerald-light text-emerald'
+                        }`}
+                      >
+                        {billFile ? <FileText className="h-[20px] w-[20px]" strokeWidth={1.9} /> : <Upload className="h-[20px] w-[20px]" strokeWidth={1.9} />}
+                      </span>
+                      <span className="min-w-0">
+                        <span className={`block text-[13px] font-bold ${billFile ? 'text-primary-navy' : 'text-slate-600'}`}>
+                          {billFile ? 'Bill attached' : 'Upload a bill'}
+                        </span>
+                        <span className="block truncate text-[11px] text-slate-500">
+                          {billFile ? billFile.name : 'PDF or photo'}
+                        </span>
+                      </span>
+                    </label>
 
-              <button
-                type="button"
-                disabled={!billFile}
-                onClick={() => setStep(DETAILS_STEP)}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald py-3 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(26,174,99,0.65)] transition-all hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Get my results <ArrowRight size={18} />
-              </button>
+                    <button type="button" onClick={() => setShowSuppliers(true)} className={billTile(false)}>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover/opt:text-emerald">
+                        <ExternalLink className="h-[20px] w-[20px]" strokeWidth={1.9} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[13px] font-bold text-slate-600">Log in to supplier</span>
+                        <span className="block text-[11px] text-slate-500">Pull details across</span>
+                      </span>
+                    </button>
+                  </div>
 
-              <div className="flex items-center gap-3">
-                <span className="h-px flex-1 bg-slate-200" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">or</span>
-                <span className="h-px flex-1 bg-slate-200" />
-              </div>
+                  <button
+                    type="button"
+                    disabled={!billFile}
+                    onClick={() => setStep(DETAILS_STEP)}
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald py-3 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(26,174,99,0.65)] transition-all hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Get my results <ArrowRight size={18} />
+                  </button>
+                </>
+              ) : (
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <p className="text-[12px] font-semibold text-primary-navy">
+                      Choose your supplier to open their secure login
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowSuppliers(false)}
+                      className="-mr-1 flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-bold text-slate-500 transition-colors hover:text-primary-navy"
+                    >
+                      <ArrowLeft size={12} /> Back
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+                    {energySuppliers.map((supplier) => (
+                      <a
+                        key={supplier.name}
+                        href={supplier.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-1 rounded-md border border-slate-200 bg-white px-2 py-2 text-[12px] font-semibold text-slate-600 transition-colors hover:border-emerald/50 hover:text-primary-navy"
+                      >
+                        <span className="min-w-0 truncate">{supplier.name}</span>
+                        <ExternalLink size={13} className="shrink-0 text-slate-400" />
+                      </a>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+                    Opens in a new tab — come back here afterwards to continue.
+                  </p>
+                </div>
+              )}
 
               <button
                 type="button"
@@ -340,29 +389,6 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
               >
                 Answer a few quick questions instead <ArrowRight size={15} />
               </button>
-
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
-                <p className="mb-2.5 text-[13px] font-semibold text-primary-navy">
-                  Or log in to your supplier and we'll pull your details straight across
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {energySuppliers.map((supplier) => (
-                    <a
-                      key={supplier.name}
-                      href={supplier.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-2 text-[12px] font-semibold text-slate-600 transition-colors hover:border-emerald/50 hover:text-primary-navy"
-                    >
-                      <span className="min-w-0 truncate">{supplier.name}</span>
-                      <ExternalLink size={13} className="shrink-0 text-slate-400" />
-                    </a>
-                  ))}
-                </div>
-                <p className="mt-2.5 text-[11px] leading-relaxed text-slate-400">
-                  Opens your supplier's secure login in a new tab. Come back here afterwards to continue.
-                </p>
-              </div>
             </div>
           )}
 
