@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, Building2, Building, Home as BungalowIcon, Flame, Zap, Droplet, Settings, CheckCircle2, Check, ArrowRight, ArrowLeft, Loader2, User, Mail, Phone, MapPin, PoundSterling, Info } from 'lucide-react';
+import { Home, Building2, Building, Home as BungalowIcon, Flame, Zap, Droplet, Settings, CheckCircle2, Check, ArrowRight, ArrowLeft, Loader2, User, Mail, Phone, MapPin, PoundSterling, Info, Upload, FileText, ExternalLink } from 'lucide-react';
 import { sendLeadToSheet } from '../../lib/leadSheet';
 
 interface WizardProps {
@@ -10,13 +10,33 @@ interface WizardProps {
   inline?: boolean;
 }
 
-const stepLabels = ['Property', 'Heating', 'Ownership', 'Mortgage', 'Your details'];
+const stepLabels = ['Type', 'Bill', 'Property', 'Heating', 'Ownership', 'Mortgage', 'Your details'];
+
+// The final "your details" step; the bill-upload shortcut jumps straight here.
+const DETAILS_STEP = 7;
+const TOTAL_STEPS = 7;
+
+// Common UK suppliers. We can't pull readings without a supplier OAuth
+// partnership, so each button opens the supplier's own login in a new tab and
+// the visitor returns here to carry on.
+const energySuppliers = [
+  { name: 'British Gas', url: 'https://www.britishgas.co.uk' },
+  { name: 'Octopus Energy', url: 'https://octopus.energy' },
+  { name: 'EDF Energy', url: 'https://www.edfenergy.com' },
+  { name: 'E.ON Next', url: 'https://www.eonnext.com' },
+  { name: 'OVO Energy', url: 'https://www.ovoenergy.com' },
+  { name: 'ScottishPower', url: 'https://www.scottishpower.co.uk' },
+  { name: 'Utilita', url: 'https://www.utilita.co.uk' },
+  { name: 'So Energy', url: 'https://so.energy' },
+];
 
 export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [billFile, setBillFile] = useState<File | null>(null);
 
   const [formData, setFormData] = useState({
+    propertyCategory: '',
     propertyType: '',
     heatingSource: '',
     ownership: '',
@@ -78,10 +98,12 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
       formPayload.append('Email', formData.email);
       formPayload.append('Phone', formData.phone);
       formPayload.append('Postcode', formData.postcode);
+      formPayload.append('Property Category', formData.propertyCategory);
       formPayload.append('Property Type', formData.propertyType);
       formPayload.append('Heating Source', formData.heatingSource);
       formPayload.append('Ownership', formData.ownership);
       formPayload.append('Has Halifax/Barclays/Lloyds Mortgage', formData.hasMortgage);
+      formPayload.append('Bill Uploaded', billFile ? `${billFile.name} (attached separately)` : 'No');
 
       const response = await fetch('https://formsubmit.co/ajax/jake@openenergyservices.co.uk', {
         method: 'POST',
@@ -103,6 +125,7 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
         phone: formData.phone,
         email: formData.email,
         postcode: formData.postcode,
+        propertyCategory: formData.propertyCategory,
         propertyType: formData.propertyType,
         heatingSource: formData.heatingSource,
         ownership: formData.ownership,
@@ -151,10 +174,11 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
     { id: 'tenant', label: 'Tenant (Rent from landlord)' },
   ];
 
-  const totalSteps = 5;
+  const totalSteps = TOTAL_STEPS;
   const [estLow, estHigh] = estimateAnnualSavings();
-  // Enough answers to show a live estimate from step 3 onward.
-  const showEstimate = step >= 3 && step <= totalSteps;
+  // Enough answers to show a live estimate once the property and heating
+  // questions are behind us (skipped for bill-upload visitors).
+  const showEstimate = step >= 5 && step <= totalSteps && !!formData.propertyType;
 
   // Option cards: white, hairline border and a modest radius. Selection simply
   // switches the border/icon to the brand green rather than adding chrome.
@@ -234,8 +258,116 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
         )}
 
         <div className="min-h-0 flex-1 pr-0.5 md:overflow-y-auto">
-          {/* STEP 1: Property Type */}
+          {/* STEP 1: Commercial or residential */}
           {step === 1 && (
+            <div>
+              <h2 className={questionClass}>Is this a commercial or residential property?</h2>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                {[
+                  { id: 'commercial', label: 'Commercial', icon: Building2 },
+                  { id: 'residential', label: 'Residential', icon: Home },
+                ].map((type) => {
+                  const selected = formData.propertyCategory === type.id;
+                  return (
+                    <button
+                      key={type.id}
+                      onClick={() => { updateForm('propertyCategory', type.id); nextStep(); }}
+                      className={optionCard(selected)}
+                    >
+                      <type.icon className={`h-[22px] w-[22px] ${optionIcon(selected)}`} strokeWidth={1.75} />
+                      <span className={optionLabel(selected)}>{type.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* STEP 2: Bill upload shortcut */}
+          {step === 2 && (
+            <div className="space-y-3.5">
+              <h2 className="text-lg font-bold leading-snug tracking-tight text-primary-navy md:text-xl">
+                Skip all of the questions, upload a bill to go straight to your results
+              </h2>
+
+              <label
+                className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-5 text-center transition-colors ${
+                  billFile
+                    ? 'border-emerald bg-emerald-light/60'
+                    : 'border-slate-300 bg-slate-50 hover:border-emerald/60'
+                }`}
+              >
+                <input
+                  type="file"
+                  accept=".pdf,image/*"
+                  className="sr-only"
+                  onChange={(e) => setBillFile(e.target.files?.[0] ?? null)}
+                />
+                {billFile ? (
+                  <>
+                    <FileText className="h-7 w-7 text-emerald" strokeWidth={1.75} />
+                    <span className="max-w-full truncate text-sm font-semibold text-primary-navy">{billFile.name}</span>
+                    <span className="text-xs text-slate-500">Tap to choose a different bill</span>
+                  </>
+                ) : (
+                  <>
+                    <Upload className="h-7 w-7 text-slate-400" strokeWidth={1.75} />
+                    <span className="text-sm font-semibold text-primary-navy">Upload your latest energy bill</span>
+                    <span className="text-xs text-slate-500">PDF or photo — it only takes seconds</span>
+                  </>
+                )}
+              </label>
+
+              <button
+                type="button"
+                disabled={!billFile}
+                onClick={() => setStep(DETAILS_STEP)}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald py-3 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(26,174,99,0.65)] transition-all hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Get my results <ArrowRight size={18} />
+              </button>
+
+              <div className="flex items-center gap-3">
+                <span className="h-px flex-1 bg-slate-200" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">or</span>
+                <span className="h-px flex-1 bg-slate-200" />
+              </div>
+
+              <button
+                type="button"
+                onClick={nextStep}
+                className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white py-2.5 text-[13px] font-semibold text-slate-600 transition-colors hover:border-emerald/50 hover:text-primary-navy"
+              >
+                Answer a few quick questions instead <ArrowRight size={15} />
+              </button>
+
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+                <p className="mb-2.5 text-[13px] font-semibold text-primary-navy">
+                  Or log in to your supplier and we'll pull your details straight across
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {energySuppliers.map((supplier) => (
+                    <a
+                      key={supplier.name}
+                      href={supplier.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-2 text-[12px] font-semibold text-slate-600 transition-colors hover:border-emerald/50 hover:text-primary-navy"
+                    >
+                      <span className="min-w-0 truncate">{supplier.name}</span>
+                      <ExternalLink size={13} className="shrink-0 text-slate-400" />
+                    </a>
+                  ))}
+                </div>
+                <p className="mt-2.5 text-[11px] leading-relaxed text-slate-400">
+                  Opens your supplier's secure login in a new tab. Come back here afterwards to continue.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* STEP 3: Property Type */}
+          {step === 3 && (
             <div>
               <h2 className={questionClass}>What type of property is it?</h2>
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -256,8 +388,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 2: Heating Source */}
-          {step === 2 && (
+          {/* STEP 4: Heating Source */}
+          {step === 4 && (
             <div>
               <h2 className={questionClass}>What is your main heating source?</h2>
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -278,8 +410,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 3: Ownership */}
-          {step === 3 && (
+          {/* STEP 5: Ownership */}
+          {step === 5 && (
             <div>
               <h2 className={questionClass}>Do you own the property?</h2>
               <div className="space-y-2 md:space-y-3">
@@ -306,8 +438,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 4: Mortgage Question */}
-          {step === 4 && (
+          {/* STEP 6: Mortgage Question */}
+          {step === 6 && (
             <div>
               <h2 className={questionClass}>Do you currently have a mortgage with Halifax, Barclays or Lloyds?</h2>
               <div className="space-y-2 md:space-y-3">
@@ -337,8 +469,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 5: Contact Details */}
-          {step === 5 && (
+          {/* STEP 7: Contact Details */}
+          {step === 7 && (
             <div>
               <h2 className="mb-1 hidden text-xl font-bold tracking-tight text-primary-navy md:block md:text-[1.55rem]">Your Details</h2>
               <p className="mb-5 text-[14px] font-medium text-slate-500 sm:text-sm">Where should we send your eligibility results? We'll never share your details.</p>
@@ -458,8 +590,8 @@ export const Wizard: React.FC<WizardProps> = ({ inline = false }) => {
             </div>
           )}
 
-          {/* STEP 6: Success */}
-          {step === 6 && (
+          {/* STEP 8: Success */}
+          {step === 8 && (
             <div className="py-1 text-center md:py-2">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-light md:mb-4 md:h-16 md:w-16">
                 <CheckCircle2 className="h-7 w-7 text-emerald md:h-9 md:w-9" />

@@ -31,6 +31,7 @@ export type LeadPayload = {
   // Answers beyond contact details. Each is written to its own column for
   // website leads and forwarded on to the CRM.
   propertyType?: string;
+  propertyCategory?: string;
   heatingSource?: string;
   ownership?: string;
   hasMortgage?: string;
